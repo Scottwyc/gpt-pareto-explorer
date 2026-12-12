@@ -1,6 +1,6 @@
 # GPT Pareto Explorer
 
-[在线查看 / Live demo](https://scottwyc.github.io/gpt-pareto-explorer/) · v13
+[在线查看 / Live demo](https://scottwyc.github.io/gpt-pareto-explorer/)
 
 直接打开 `index.html` 即可离线使用，无需安装依赖。拖动旋转，滚轮缩放，点击模型图例突出各档位。正视、右视保留三目标前沿；二维页签只比较对应的两项指标。
 
