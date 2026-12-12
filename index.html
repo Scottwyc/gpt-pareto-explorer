@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v30</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v31</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1640px;padding:2vw;color:#172e39;background:#f3f6f5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-size:clamp(21px,2.3vw,34px);margin:3px 0 10px}small,footer,summary{color:#52647a}b,.front{color:#006960}small{letter-spacing:1px}button,select,input{font:inherit;cursor:pointer;accent-color:#006960}button,select{background:white;color:inherit;border:1px solid #d4dfde;border-radius:8px;padding:7px 12px}button:hover,tr:hover{background:#edf7f4}button.active,#save{background:#006960;color:white;border-color:#006960}nav{margin:10px 0 16px}main{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px}section,aside{min-width:0;background:white;border:1px solid #dce5e2;border-radius:16px;padding:15px}.tools{font-size:13px}.tools label{white-space:nowrap}canvas{display:block;width:100%;height:clamp(440px,64vh,850px);touch-action:none;cursor:grab}.stage{position:relative}#tip{position:absolute;pointer-events:none;background:#132f38;color:white;padding:8px 12px;border-radius:8px;font-size:12px;white-space:pre-line}#detail{background:#eaf5f1;padding:12px;border-radius:10px;min-height:102px;font-size:13px}#list{overflow:auto;max-height:55vh}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap;text-align:right}th{position:sticky;top:0;background:white}td,th{padding:8px 3px;border-bottom:1px solid #ebefef}td:first-child,th:first-child{text-align:left}tr,summary{cursor:pointer}.chosen{background:#fff1da}footer{margin:14px 0;font-size:13px}#stats{margin-left:auto}#missing{columns:2}#hint{color:#52647a;font-size:13px}h3{margin:12px 0 6px}@media(max-width:960px){main{grid-template-columns:1fr}#stats{margin:0}canvas{height:54vh}section,aside{padding:9px}#missing{columns:1}nav{gap:4px}button{padding:6px 8px}}
 #detail{height:110px;overflow:auto}#list{overflow-anchor:none}#readout{height:48px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#164f52;background:#f2f8f7;border-radius:7px;padding:0 10px}canvas{min-height:510px;height:clamp(510px,71vh,900px)}#tags{max-width:145px}
 #legend{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0;font-size:12px}#legend button{padding:3px 8px;border-radius:16px}#legend button:before,td:first-child:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--ink)}#legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:650}#legend button:disabled{opacity:.36;cursor:default}#toggle[aria-pressed=true]{background:#e6f4f0;color:#005549;border-color:#7aafa7}#toggle{min-width:8em}#tags:disabled{opacity:.55}#rows .front{color:#172e39;font-weight:600}#rows .muted{color:#72818c}#rows .chosen{color:#713512}#rows td:first-child:before{border-radius:2px;width:4px;height:12px;vertical-align:middle}select{max-width:100%}#persistent[aria-pressed=true]{background:#006960;color:white}#persistent:disabled{opacity:.5;cursor:default}#rangeNote{font-size:13px;color:#455b68;margin:7px 0;min-height:2em}#persistent{min-width:130px}[data-plane][aria-pressed=true]{color:white;background:#006960}#shapes{font-size:13px;line-height:1.9;margin-bottom:6px;color:#344862}.export{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px}.export label{white-space:nowrap}#fade[aria-pressed=true]{background:#e6f4f0;border-color:#7aafa7;color:#005549}#mesh[aria-pressed=true],#curve[aria-pressed=true]{background:#006960;color:white}#grip{display:none}body{max-width:none}main.wide{grid-template-columns:1fr}main.wide #grip{display:none}
 @media(min-width:961px){main{grid-template-columns:minmax(0,1fr) 16px clamp(235px,var(--side,375px),45%);gap:0}#grip{display:grid;place-items:center;touch-action:none;cursor:col-resize}#grip:before{content:'';height:74px;width:5px;border-radius:4px;background:#92ada8}#grip:hover:before{background:#006960}main.wide aside{margin-top:16px}}
-#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}#pan[aria-pressed=true]{background:#006960;color:white}#panTools button:disabled{opacity:.45;cursor:default}#normal{min-width:5em}#dock:not([hidden]){display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:4px 0 0 auto;padding:5px;border-radius:12px;background:#f1f6f5;border:1px solid #dce5e2;font-size:13px}#dock button{min-width:35px;min-height:35px;padding:5px 9px}#dock span:not([hidden]){display:flex;gap:4px;flex-wrap:wrap}#tip{max-width:96%;width:max-content;padding:5px 8px;box-shadow:0 2px 8px #10293620}#tip:before{content:'';position:absolute;height:1px;background:var(--line);width:var(--len,0px);left:var(--x);top:var(--y);transform-origin:left;transform:rotate(var(--angle));pointer-events:none}@media(max-width:650px){#dock button{min-height:40px;min-width:40px}#dock:not([hidden]){gap:4px}} #bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}#full{white-space:nowrap;background:#183e4b;color:white}#viewer{background:white;min-width:0}#viewer.expanded{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;width:100%;height:100dvh;padding:5px}#viewer.expanded .stage{flex:1;min-height:0}#viewer.expanded canvas{height:100%;min-height:0}#viewer.expanded #bar{flex:none;max-height:28dvh;overflow:auto}#viewer.expanded #dock{margin:0}#viewer.expanded #full{position:sticky;bottom:0}body:has(#viewer.expanded){overflow:hidden}@media(max-width:900px),(max-height:540px){#bar{flex-wrap:nowrap}#dock:not([hidden]){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;min-width:0}#dock span:not([hidden]){flex-wrap:nowrap}#dock>*{flex:none;white-space:nowrap}#full{flex:none;min-height:40px}} #proof{width:min(1120px,96vw);max-height:96dvh;border:0;border-radius:16px;padding:16px;color:inherit}#proof::backdrop{background:#102734ad}#proof .export{justify-content:space-between;gap:10px;margin:6px 0}#proof img{display:block;width:100%;height:clamp(160px,62dvh,850px);object-fit:contain;background:#e8eeef;border:8px solid #e8eeef;border-radius:8px}#proof h2{margin:0;font-size:19px}#confirm{background:#006960;color:white}#proof label{white-space:normal}#proof small{letter-spacing:0}#proof button{min-height:38px}#saveFull{display:none}#viewer.expanded #saveFull{display:block}#proof select{font-size:14px}@media(max-width:600px){#proof{padding:10px}#proof img{height:43dvh}} </style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v30</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>预览并导出 PNG</button></div></header>
-<nav><button data-m=space>三目标前沿</button><button data-m=speed>智能 × 速度</button><button data-m=cost>智能 × 成本</button><b id=stats></b></nav>
-<main class=wide><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>恢复分栏</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div id=gestureHint style="font-size:13px;color:#455b68;padding:6px 0"></div><div id=viewer><div id=bar><div id=dock role=toolbar aria-label="三维视角与缩放"><span id=rotation role=group aria-label="旋转模式"><button data-orbit=turn aria-pressed=true title="横拖转向，竖拖俯仰，保持直立">转台</button> <button data-orbit=axis aria-pressed=false title="每次起拖自动选轴，松手后重新判断">自动锁轴</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><span id=panTools><button id=smaller aria-label="三维缩小">−</button> <button id=normal title="恢复标准大小">100%</button> <button id=larger aria-label="三维放大">＋</button> <button id=pan aria-pressed=false title="放大后拖动平移，也可按住 Shift 拖动">平移</button> <button id=center3>回中</button></span></div><button id=saveFull>导出</button><button id=full aria-pressed=false>⛶ 全屏</button></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
+#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}#pan[aria-pressed=true]{background:#006960;color:white}#panTools button:disabled{opacity:.45;cursor:default}#normal{min-width:5em}#dock:not([hidden]){display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:4px 0 0 auto;padding:5px;border-radius:12px;background:#f1f6f5;border:1px solid #dce5e2;font-size:13px}#dock button{min-width:35px;min-height:35px;padding:5px 9px}#dock span:not([hidden]){display:flex;gap:4px;flex-wrap:wrap}#tip{max-width:96%;width:max-content;padding:5px 8px;box-shadow:0 2px 8px #10293620}#tip:before{content:'';position:absolute;height:1px;background:var(--line);width:var(--len,0px);left:var(--x);top:var(--y);transform-origin:left;transform:rotate(var(--angle));pointer-events:none}@media(max-width:650px){#dock button{min-height:40px;min-width:40px}#dock:not([hidden]){gap:4px}} #bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}#full{white-space:nowrap;background:#183e4b;color:white}#viewer{background:white;min-width:0}#viewer.expanded{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;width:100%;height:100dvh;padding:5px}#viewer.expanded .stage{flex:1;min-height:0}#viewer.expanded canvas{height:100%;min-height:0}#viewer.expanded #bar{flex:none;max-height:28dvh;overflow:auto}#viewer.expanded #dock{margin:0}#viewer.expanded #full{position:sticky;bottom:0}body:has(#viewer.expanded){overflow:hidden}@media(max-width:900px),(max-height:540px){#bar{flex-wrap:nowrap}#dock:not([hidden]){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;min-width:0}#dock span:not([hidden]){flex-wrap:nowrap}#dock>*{flex:none;white-space:nowrap}#full{flex:none;min-height:40px}} #proof{width:min(1120px,96vw);max-height:96dvh;border:0;border-radius:16px;padding:16px;color:inherit}#proof::backdrop{background:#102734ad}#proof .export{justify-content:space-between;gap:10px;margin:6px 0}#proof img{display:block;width:100%;height:clamp(160px,62dvh,850px);object-fit:contain;background:#e8eeef;border:8px solid #e8eeef;border-radius:8px}#proof h2{margin:0;font-size:19px}#confirm{background:#006960;color:white}#proof label{white-space:normal}#proof small{letter-spacing:0}#proof button{min-height:38px}#saveFull{display:none}#viewer.expanded #saveFull{display:block}#proof select{font-size:14px}@media(max-width:600px){#proof{padding:10px}#proof img{height:43dvh}} #seriesTools{margin:6px 0}#seriesTools button{font-size:12px;padding:5px 9px}#exclude:disabled{color:#657382;background:#edf2f5;cursor:default}#exclude:enabled{border-color:#006960;color:#006960}#removed button{margin:2px}#views{display:flex;gap:4px;margin-right:auto;white-space:nowrap}#views button{font-size:13px}#bar{flex-wrap:wrap}#bar #dock{max-width:100%}#viewer.expanded #bar{max-height:40dvh}#legend button[hidden]{display:none}</style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v31</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>预览并导出 PNG</button></div></header>
+<nav><b id=stats></b></nav>
+<main class=wide><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label id=spaceOnly><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>恢复分栏</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div class=tools id=seriesTools><button id=exclude disabled>隐藏选中系列并重算</button><button id=restoreAll hidden>全部恢复</button><span id=removed></span></div><div id=readout></div><div id=gestureHint style="font-size:13px;color:#455b68;padding:6px 0"></div><div id=viewer><div id=bar><select id=pointSet aria-label="二维显示点集" hidden><option value=two>二维前沿点</option><option value=three>三维前沿点投影</option><option value=all>全部可比点</option></select><div id=views role=group aria-label="视图"><button data-m=space>三维</button><button data-m=cost>正视 · 成本</button><button data-m=speed>右视 · 速度</button></div><div id=dock role=toolbar aria-label="三维视角与缩放"><span id=rotation role=group aria-label="旋转模式"><button data-orbit=turn aria-pressed=true title="横拖转向，竖拖俯仰，保持直立">转台</button> <button data-orbit=axis aria-pressed=false title="每次起拖自动选轴，松手后重新判断">自动锁轴</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button id=topview>俯视</button><span id=panTools><button id=smaller aria-label="三维缩小">−</button> <button id=normal title="恢复标准大小">100%</button> <button id=larger aria-label="三维放大">＋</button> <button id=pan aria-pressed=false title="放大后拖动平移，也可按住 Shift 拖动">平移</button> <button id=center3>回中</button></span></div><button id=saveFull>导出</button><button id=full aria-pressed=false>⛶ 全屏</button></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
 <aside><div id=detail aria-live=polite></div><h3>模型与档位　<small>按智能降序</small></h3><div id=list><table><thead><tr><th>GPT · 档位</th><th>智能</th><th>速度</th><th>成本 $</th></tr></thead><tbody id=rows></tbody></table></div></aside></main>
 <footer><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">AA · GPT-6.3 Astra</a>：Persistent 速度为「–」，不借用 Max 的 59.70 tokens/s。<details><summary id=miss></summary><div id=missing></div></details>前沿判据：在当前比较的指标中，没有其他档位每项都不差且至少一项更好。二维视图忽略第三项并重新计算。淡线只连接同模型相邻常规档位；插值面朝高 Z 的一侧为青蓝色，背面为橙色。插值面仅连接三维前沿样本，不代表可实现配置。速度为 AA 输出 tokens/s，成本为美元/任务，非本机实测。</footer>
 <dialog id=proof aria-labelledby=proofTitle>
@@ -21,10 +21,66 @@ const name=r=>r.model.slice(4).replace(/-(?=\d)/g,'.').replace(/-([a-z])/,(_,a)=
 const fmt=(x,n=2)=>x==null?'—':x.toFixed(n), info=r=>`智能 ${fmt(r.index)}　速度 ${fmt(r.speed,1)}　$${fmt(r.cost,4)}`;
 const persistent=D.find(r=>r.tier==='persistent');
 let includeP=false;
-const cohort=()=>D.filter(r=>includeP||r!==persistent);
+const hiddenModels=new Set();
+const cohort=()=>D.filter(r=>!hiddenModels.has(r.model)&&(includeP||r!==persistent));
+const originalFaces={...F};
+// 在成本、速度平面上逐点插入；只保留空外接圆三角形，避免隐藏后跨旧面连接。
+function triangulate(rows,log){
+ const n=rows.length;
+ const xy=rows.map(r=>[(r.speed-30)/130,log?Math.log(r.cost/.005)/Math.log(4000):r.cost/20]);
+ xy.push([-1e5,-1e5],[1e5,-1e5],[0,1e5]);
+ const area=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);
+ let tris=[[n,n+1,n+2]];
+ for(let k=0;k<n;k++){
+  const edges=new Map(),p=xy[k];
+  tris=tris.filter(t=>{
+   const [a,b,c]=t.map(i=>[xy[i][0]-p[0],xy[i][1]-p[1]]);
+   const term=(a,b,c)=>(a[0]**2+a[1]**2)*(b[0]*c[1]-b[1]*c[0]);
+   if(term(a,b,c)+term(b,c,a)+term(c,a,b)<0)return true;
+   t.forEach((i,s)=>{const j=t[(s+1)%3],key=Math.min(i,j)+':'+Math.max(i,j);if(!edges.delete(key))edges.set(key,[i,j])});
+   return false;
+  });
+  for(const [i,j] of edges.values()){
+   const det=area(xy[i],xy[j],p);
+   if(det!==0)tris.push(det>0?[i,j,k]:[j,i,k]);
+  }
+ }
+ return tris.filter(t=>t.every(i=>i<n)).map(t=>t.map(i=>rows[i].id));
+}
+function recompute(){
+ for(const [view,keys] of Object.entries({space:['cost','speed','index'],cost:['cost','index'],speed:['speed','index']})){
+  const sample=cohort().filter(r=>keys.every(k=>Number.isFinite(r[k])));
+  const dominates=(q,r)=>keys.every(k=>k==='cost'?q[k]<=r[k]:q[k]>=r[k])&&keys.some(k=>q[k]!==r[k]);
+  const frontier=sample.filter(r=>!sample.some(q=>dominates(q,r)));
+  V[view]=Object.fromEntries(sample.map(r=>[r.id,frontier.filter(q=>dominates(q,r)).map(q=>q.id)]));
+  if(view==='space')for(const k of ['linear','log'])F[k]=hiddenModels.size?triangulate(frontier,k==='log'):originalFaces[k];
+ }
+ meshKey='';
+}
+function changeSeries(m,hide){
+ if(hide){if(!m||!valid().some(r=>r.model!==m))return;hiddenModels.add(m)}
+ else if(m)hiddenModels.delete(m);else hiddenModels.clear();
+ focusModel=null;sel=null;windows2.clear();mag=1;left2=low2=0;$('fit').textContent='100%';
+ recompute();update();
+}
+$('exclude').onclick=()=>changeSeries(sel?.model||focusModel,true);
+$('restoreAll').onclick=()=>changeSeries(null,false);
+function seriesControls(){
+ const m=sel?.model||focusModel;
+ $('exclude').disabled=!m||!valid().some(r=>r.model!==m);
+ $('exclude').textContent=m?'隐藏 '+titleFor(m)+' 并重算':'选中模型后可隐藏并重算';
+ $('restoreAll').hidden=!hiddenModels.size;
+ $('removed').replaceChildren(...Array.from(hiddenModels,id=>{
+  const b=document.createElement('button');b.textContent='＋ 恢复 '+titleFor(id);b.onclick=()=>changeSeries(id,false);return b;
+ }));
+ for(const b of $('legend').children)b.hidden=hiddenModels.has(b.dataset.model);
+ if(hiddenModels.has(persistent.model))$('persistent').disabled=true;
+}
 const maximum=()=>Math.max(...cohort().map(r=>r.cost??0));
-const ceiling=()=>2*Math.ceil(maximum()/2);
-const valid=()=>cohort().filter(r=>r.id in V[mode]),front=r=>V[mode][r.id]?.length===0,shown=()=>valid().filter(r=>!$('only').checked||front(r));
+const ceiling=()=>Math.max(2,2*Math.ceil(maximum()/2));
+const valid=()=>cohort().filter(r=>r.id in V[mode]),front=r=>V[mode][r.id]?.length===0,shown=()=>valid().filter(r=>mode==='space'?(!$('only').checked||front(r)):
+ $('pointSet').value==='two'?front(r):$('pointSet').value==='three'?V.space[r.id]?.length===0:true);
+$('pointSet').onchange=()=>update();
 let labelsOn=false,focusModel=null;
 const palette={'gpt-5-6-luna':'#823c23','gpt-6-luna':'#0086aa','gpt-6-1-sol':'#1550d5','gpt-5-6-terra':'#ac7300','gpt-5-6-sol':'#00865a','gpt-6-astra':'#803acf','gpt-6-1-terra':'#c72883','gpt-6-2-astra':'#d43c16','gpt-6-2-sol':'#719108','gpt-6-3-astra':'#18283b'};
 const ink=r=>palette[r.model],dim=r=>focusModel!==null&&focusModel!==r.model;
@@ -37,9 +93,9 @@ for(const m of models){
  $('legend').append(button);
 }
 $('persistent').onclick=()=>{
- includeP=!includeP;
+ includeP=!includeP;recompute();
  $('persistent').setAttribute('aria-pressed',String(includeP));
- if(includeP)$('only').checked=false;if(mode==='cost'){mag=1;left2=low2=0;$('fit').textContent='100%'}
+ if(includeP)$('only').checked=false;windows2.delete('cost');if(mode==='cost'){mag=1;left2=low2=0;$('fit').textContent='100%'}
  $('persistent').textContent='Persistent：'+(includeP?'开':'关');
  const scroll=$('list').scrollTop;
  update();$('list').scrollTop=scroll;
@@ -123,18 +179,12 @@ for(const [id,label,on] of [['mesh','Pareto 面',true],['curve','Pareto 线',tru
  btn.onclick=()=>{btn.checked=!btn.checked;btn.textContent=label+(btn.checked?'：开':'：关');btn.setAttribute('aria-pressed',String(btn.checked));draw()};
 }
 const projected=r=>r===persistent&&mode==='space';
-const showProjection=()=>includeP&&mode==='space'&&plane!=='speed';
+const showProjection=()=>includeP&&!hiddenModels.has(persistent.model)&&!$('only').checked&&mode==='space'&&plane!=='speed';
 function setPlane(value){
  plane=value;if(value)orientation=null;
- for(const b of document.querySelectorAll('[data-plane]')){
-  b.hidden=mode!=='space';b.setAttribute('aria-pressed',String(value===b.dataset.plane));
- }
  $('mesh').hidden=mode!=='space'||!!plane;$('curve').hidden=mode==='space'&&!plane;
  $('scale').disabled=$('persistent').disabled=mode==='speed'||plane==='speed';
 }
-for(const b of document.querySelectorAll('[data-plane]'))b.onclick=()=>{
- setPlane(b.dataset.plane);yaw=plane==='cost'?0:Math.PI/2;pitch=0;zoom=1;update(true);
-};
 let hoverModel=null,panMode=false,panX=0,panY=0;
 function syncPan(){
  const available=mode==='space'&&!plane;
@@ -142,7 +192,7 @@ function syncPan(){
  $('gestureHint').textContent=available?
   (panMode?'平移模式：单指或左键拖动平移，再点「平移」恢复旋转。':'左键或单指拨转 · 滚轮或 ＋ 放大 · 放大后右键拖动、Shift＋左拖或双指同向拖动平移 · 回中保留倍率'):
   plane?'拖动返回三维视图':'滚轮或 ＋ 放大 · 放大后拖动平移（支持双指）';
- if(!available||zoom<=1){panMode=false;panX=panY=0}
+ if(!available)panMode=false;if(zoom<=1){panMode=false;panX=panY=0}
  $('pan').disabled=zoom<=1;
  $('pan').setAttribute('aria-pressed',String(panMode));
  $('center3').disabled=!panX&&!panY;
@@ -222,7 +272,7 @@ function shadeMesh(g,faces,w,h,d,key){
  // 只缓存曲面层，悬停、点选和模型聚焦不重复计算深度。
  if(meshKey!==key){
   const pts=faces.flatMap(f=>f.p),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
-  const x0=Math.max(0,Math.floor(Math.min(...xs))-2),y0=Math.max(45,Math.floor(Math.min(...ys))-2);
+  const x0=Math.max(0,Math.floor(Math.min(...xs))-2),y0=Math.max(0,Math.floor(Math.min(...ys))-2);
   const bw=Math.min(w,Math.ceil(Math.max(...xs))+2)-x0,bh=Math.min(h,Math.ceil(Math.max(...ys))+2)-y0;
   if(bw<=0||bh<=0)return;
   const W=Math.ceil(bw*d),H=Math.ceil(bh*d),N=W*H;
@@ -287,7 +337,7 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
  d=exporting?Math.min(2400/w,3200/h):devicePixelRatio,can=exporting?document.createElement('canvas'):c;
  can.width=w*d;can.height=h*d;const g=can.getContext('2d');g.scale(d,d);g.fillStyle='#fff';g.fillRect(0,0,w,h);
  const axisMode=plane||mode,space=axisMode==='space',log=$('scale').value==='log',cap=ceiling(),cost=x=>log?Math.log10(x/.005)/Math.log10(cap/.005):x/cap,speed=x=>(x-30)/130,score=x=>(x-5)/65;
- const X=[40,60,80,100,120,140,160],Y=log?[.005,.01,.05,.2,1,cap===8?3:5,cap]:Array.from({length:cap===8?5:6},(_,i)=>i*(cap===8?2:4)),Z=[10,20,30,40,50,60,70];
+ const X=[40,60,80,100,120,140,160],Y=log?[.005,.01,.05,.2,1,cap<=8?3:5].filter(v=>v<cap).concat(cap):Array.from({length:cap===20?6:5},(_,i)=>i*cap/(cap===20?5:4)),Z=[10,20,30,40,50,60,70];
  const [right,up,depth]=orientation||basis();
  const W=w-100,H=h-128,lengths=[Math.min(W*.84,H*1.42),Math.min(W*.71,H),Math.min(W,H)*.82];
  const span=row=>row.reduce((s,n,i)=>s+Math.abs(n)*lengths[i],0);
@@ -310,13 +360,15 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
  const pos=r=>r===persistent&&space?project(cost(r.cost),0,score(r.index)):project(axisMode==='speed'?speed(r.speed):cost(r.cost),space?speed(r.speed):0,score(r.index));
  function path(a,col='#dce5e6',width=1,fill=false){g.beginPath();a.forEach(p=>g.lineTo(p[0],p[1]));g.strokeStyle=g.fillStyle=col;g.lineWidth=width;fill?g.fill():g.stroke()}
  function text(t,x,y,col='#52647a',align='center',font='12px sans-serif'){g.fillStyle=col;g.font=font;g.textAlign=align;g.fillText(t,x,y,w-12)}
- const title=plane?(plane==='speed'?'三目标 · 右视 · 速度':'三目标 · 正视 · 成本'):document.querySelector('.active').textContent;
+ const title=mode!=='space'?(mode==='cost'?'智能 × 成本':'智能 × 速度'):plane?(plane==='speed'?'三目标 · 右视 · 速度':'三目标 · 正视 · 成本'):document.querySelector('.active').textContent;
  if(!exporting){
  const shortHeader=space&&$('mesh').checked&&w<520;
- text(shortHeader?'GPT · 三目标 v30':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v30`,6,19,'#172e39','left','bold 14px sans-serif');
- text(`实心前沿 ${valid().filter(front).length}   ${$('only').checked?'':'空心被支配 '+valid().filter(r=>!front(r)).length}   ${axisMode==='speed'?'':(log?'对数':'线性')+' ≤ $'+cap+(includeP?' · 含 Persistent 成本':' · 不含 Persistent')} ${space&&$('mesh').checked?'· 插值仅示意':''}`,6,41,'#006960','left');
+ text(shortHeader?'GPT · 三目标 v31':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v31`,6,19,'#172e39','left','bold 14px sans-serif');
+ text(`实心前沿 ${valid().filter(front).length}   ${'显示 '+shown().length+' 点'}   ${axisMode==='speed'?'':(log?'对数':'线性')+' ≤ $'+cap+(includeP&&!hiddenModels.has(persistent.model)?' · 含 Persistent 成本':' · 不含 Persistent')} ${space&&$('mesh').checked?'· 插值仅示意':''}`,6,41,'#006960','left');
  }
+ const plotTop=exporting?0:46;
  if(space){
+  g.save();g.beginPath();g.rect(0,plotTop,w,h-plotTop);g.clip();
   // 刻度和轴名使用同一投影；随相机选择靠近观察者的底边。
   let a=depth[0]<0?1:0,b=depth[1]<0?1:0;
   for(let i of X)path([project(0,speed(i),0),project(1,speed(i),0)]);
@@ -342,9 +394,8 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
    if(!exporting)surfaces=facets.map(f=>f.p);
    const density=exporting?d:drag?Math.min(1,d):Math.min(2,Math.max(1.5,d));
    const key=[w,h,density,scale3,ox,oy,...right,...up,...depth,cap,log].join('|');
-   shadeMesh(g,facets,w,h,density,key);
-   if(!exporting)text('■ 正面 +Z',w-96,18,'#006a81','right');
-   if(!exporting)text('■ 反面 −Z',w-6,18,'#a74709','right');
+   if(facets.length)shadeMesh(g,facets,w,h,density,key);
+
   }
  }else{
   if(mag>1){
@@ -373,27 +424,31 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
   path([pos(r),pos(q)],color,width);
   g.restore();
  }
- const data=shown();
- if($('lines').checked&&(showProjection()||data.includes(persistent))){
+ const data=shown(),connect=$('lines').checked&&(mode==='space'||$('pointSet').value!=='two');
+ if(connect&&(showProjection()||data.includes(persistent))){
   const max=data.find(r=>r.model===persistent.model&&r.tier==='max');
   if(max){g.save();if(space)g.setLineDash([8,4]);modelLine(max,persistent,hot(max)?ink(max):ink(max)+(dim(max)?'22':'ab'),hot(max)?4:2);g.restore()}
- }if($('lines').checked)for(let r of data){let i=tiers.indexOf(r.tier),q=data.find(q=>q.model===r.model&&q.tier===tiers[i+1]);if(i>=0&&q)modelLine(r,q,hot(r)?ink(r):ink(r)+(dim(r)?'12':focusModel===r.model||sel===r||sel===q?'bb':fadeDominated&&(!front(r)||!front(q))?'29':'72'),hot(r)?4:focusModel===r.model?2.8:1.7)}
- const list=data.map(r=>({r,p:pos(r)})).filter(({p:[x,y]})=>space||(x>=46&&x<=w-38&&y>=76&&y<=h-61)).sort((a,b)=>(a.r===sel)-(b.r===sel)||front(a.r)-front(b.r)||b.p[2]-a.p[2]);if(!exporting)points=list;
+ }if(connect)for(let r of data){let i=tiers.indexOf(r.tier),q=data.find(q=>q.model===r.model&&q.tier===tiers[i+1]);if(i>=0&&q)modelLine(r,q,mode!=='space'&&fadeDominated&&(!front(r)||!front(q))?ink(r)+(hot(r)?'60':'29'):hot(r)?ink(r):ink(r)+(dim(r)?'12':focusModel===r.model||sel===r||sel===q?'bb':fadeDominated&&(!front(r)||!front(q))?'29':'72'),hot(r)?4:focusModel===r.model?2.8:1.7)}
+ const list=data.map(r=>({r,p:pos(r)})).filter(({p:[x,y]})=>space||(x>=46&&x<=w-38&&y>=76&&y<=h-61)).sort((a,b)=>(a.r===sel)-(b.r===sel)||front(a.r)-front(b.r)||b.p[2]-a.p[2]);if(!exporting)points=space?list.filter(o=>o.p[1]>=plotTop):list;
  if(showProjection()){
   const start=pos(persistent);
   if(space){g.setLineDash([5,5]);path([start,project(cost(persistent.cost),1,score(persistent.index))],ink(persistent)+'99',1.6);g.setLineDash([])}
-  list.push({r:persistent,p:start});
+  list.push({r:persistent,p:start});if(!exporting&&space&&start[1]>=plotTop)points.push(list.at(-1));
  }
  for(let {r,p:[x,y]} of list){let f=front(r);g.save();g.translate(x,y);if(r===sel){g.strokeStyle='#ad5100';g.lineWidth=3;g.beginPath();g.arc(0,0,11,0,7);g.stroke()}
  if(projected(r)){
   g.globalAlpha=hot(r)?1:muted(r)?.3:1;g.scale(1.25,1.25);marker(g,r.tier,ink(r),false);g.restore();continue;
  }
- g.globalAlpha=hot(r)?1:(muted(r)?.30:1)*(fadeDominated&&!f?.25:1);marker(g,r.tier,ink(r),f);g.restore()}
- if(!space)g.restore();
+ g.globalAlpha=(muted(r)?.30:1)*(fadeDominated&&!f&&(mode!=='space'||!hot(r))?.25:1);marker(g,r.tier,ink(r),f);g.restore()}
+ g.restore();
+ if(space&&$('mesh').checked){
+   if(!exporting)text('■ 正面 +Z',w-96,18,'#006a81','right');
+   if(!exporting)text('■ 反面 −Z',w-6,18,'#a74709','right');
+ }
  if(!exporting)boxes=[];
  if(mode==='space'||labelsOn){
   const kind=$('tags').value, labels=[],font='500 10px sans-serif';
-  const targets=list.filter(({r,p:[x,y]})=>labelsOn&&!projected(r)&&!dim(r)&&x>=0&&x<w&&y>=0&&y<h&&
+  const targets=list.filter(({r,p:[x,y]})=>labelsOn&&!projected(r)&&!dim(r)&&x>=0&&x<w&&y>=(space?plotTop:0)&&y<h&&
     (r===sel||kind==='every'||(kind==='all'&&front(r))||(kind==='family'&&(sel?.model||focusModel)===r.model)))
     .sort((a,b)=>a.p[0]-b.p[0]||a.r.id-b.r.id);
   // 投影左右分组，同侧按高度保序；点击前沿时不因绘制层级变化重排。
@@ -456,8 +511,9 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
  const heading=space?'GPT 三目标 Pareto 前沿':plane?`GPT 三目标前沿 · ${side}`:`GPT 智能与${mode==='cost'?'成本':'速度'}的 Pareto 前沿`;
  const num=valid().filter(front).length;
  const details=[`${valid().length} 个可比档位 · ${num} 个前沿点`];
- if($('only').checked)details.push('仅显示前沿');
+ if(mode!=='space')details.push($('pointSet').selectedOptions[0].textContent);else if($('only').checked)details.push('仅显示前沿');
  if(axisMode!=='speed')details.push(`成本${log?'对数':'线性'}刻度`);
+ if(hiddenModels.size)details.push('已排除 '+hiddenModels.size+' 个系列并重算');
  if(activeModel)details.push('突出显示 '+titleFor(activeModel));
  if(!fit)details.push('局部视野 '+Math.round(100*(space?zoom:mag))+'%');
  const infoLines=['实心为前沿点，空心为被支配点。成本越低越好，速度和智能越高越好。'];
@@ -468,7 +524,7 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
  const fs=Math.round(Math.max(23,width/85));
  const font=(size,weight=400)=>`${weight} ${size}px system-ui, sans-serif`;
  const groups=[];
- if($('proofModels').checked)groups.push(models.map(m=>({m,label:titleFor(m)})));
+ if($('proofModels').checked)groups.push(models.filter(m=>!hiddenModels.has(m)).map(m=>({m,label:titleFor(m)})));
  if($('proofTiers').checked)groups.push(Object.keys(symbols).map(tier=>({tier,label:tier[0].toUpperCase()+tier.slice(1)})));
  g.font=font(fs);
  for(const group of groups){
@@ -504,9 +560,9 @@ function renderPlot(exporting,fit,zoom,panX,panY,mag,left2,low2){
  notes.forEach((t,i)=>line(t,pad,noteY+(i+.45)*fs*1.55,fs,'#496473'));
  return result;
 }
-function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('zoomTools').hidden=mode==='space';$('dock').hidden=mode!=='space';let a=valid(),f=a.filter(front),s=shown();
+function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('spaceOnly').hidden=mode!=='space';$('pointSet').hidden=$('zoomTools').hidden=mode==='space';$('dock').hidden=mode!=='space';let a=valid(),f=a.filter(front),s=shown();
  $('persistent').disabled=mode==='speed';
- const note=includeP?(mode==='space'?'★ 为投影，沿速度轴的虚线表示速度未知，同色连线连接 Max。':$('only').checked?'Persistent 不在前沿，仅计入成本范围。':'已纳入 6.3 Astra · Persistent。'):'已排除 6.3 Astra · Persistent。';
+ const note=hiddenModels.has(persistent.model)?'已隐藏 6.3 Astra。':includeP?(mode==='space'?'★ 为投影，沿速度轴的虚线表示速度未知，同色连线连接 Max。':!s.includes(persistent)?'Persistent 不在当前点集中，仅计入成本范围。':'已纳入 6.3 Astra · Persistent。'):'已排除 6.3 Astra · Persistent。';
  $('rangeNote').textContent=plane==='speed'?'右视 · 速度 · 横轴速度，纵轴智能。实心标记仍表示三目标前沿。':mode==='speed'?'Persistent 缺少速度，不参与速度比较。':`最高成本 $${fmt(maximum())}/任务 · 轴上限 $${ceiling()}　${note}`;
  if(showProjection())s.push(persistent);if(!s.includes(sel))sel=null;
  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('active',b.dataset.m===mode));$('scale').disabled=mode==='speed';$('topview').disabled=mode!=='space';setPlane(plane);
@@ -517,12 +573,21 @@ function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('zoo
  $('detail').textContent=projected(sel)?name(sel)+' ｜ '+info(sel)+' ｜ 速度未知，星标仅为投影。':sel?name(sel)+' ｜ '+info(sel)+' ｜ '+(front(sel)?'前沿点：没有其他档位支配它。':'支配它的前沿档位：'+V[mode][sel.id].map(i=>name(D[i])).join('、')):'前沿档位之间各有取舍。选中空心标记，可查看哪些前沿档位在当前指标上全面不差，且至少一项更优。';
  if(focusModel&&!s.some(r=>r.model===focusModel))focusModel=null;
  for(const b of $('legend').children){b.disabled=!s.some(r=>r.model===b.dataset.model);b.setAttribute('aria-pressed',String(focusModel===b.dataset.model))}
- readout(sel);
+ seriesControls();readout(sel);
  if(keepRows===true&&$('rows').rows.length===s.length){for(let row of $('rows').rows){row.classList.toggle('chosen',row.record===sel);row.classList.toggle('muted',dim(row.record))}draw();return}
  $('rows').replaceChildren(...s.sort((a,b)=>b.index-a.index).map(r=>{let tr=document.createElement('tr');tr.record=r;tr.style.setProperty('--ink',ink(r));tr.tabIndex=0;tr.className=(dim(r)?'muted ':'')+(front(r)?'front ':'')+(sel===r?'chosen':'');for(let v of [symbols[r.tier]+' '+name(r),fmt(r.index),fmt(r.speed,1),fmt(r.cost,4)])tr.insertCell().textContent=v;tr.onclick=()=>pick(r);tr.onkeydown=e=>{if(e.key==='Enter')pick(r)};return tr}));draw()}
 function pick(r){if(r&&dim(r))focusModel=null;sel=r===sel?null:r;update(true)}
-function reset(){mag=1;left2=low2=0;$('fit').textContent='100%';orientation=null;setPlane(null);yaw=.24;pitch=.19;zoom=1;sel=null;focusModel=null;update()}
-for(let b of document.querySelectorAll('[data-m]'))b.onclick=()=>{mode=b.dataset.m;reset()};for(let el of document.querySelectorAll('.tools input,.tools select'))el.onchange=update;
+function reset(){if(mode!=='space'){viewport(1,0,0);return}mag=1;left2=low2=0;$('fit').textContent='100%';orientation=null;setPlane(null);yaw=.24;pitch=.19;zoom=1;sel=null;focusModel=null;update()}
+const windows2=new Map();
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{
+ if(mode===b.dataset.m)return;
+ if(mode!=='space')windows2.set(mode,[mag,left2,low2]);
+ mode=b.dataset.m;
+ [mag,left2,low2]=windows2.get(mode)||[1,0,0];
+ $('fit').textContent=Math.round(mag*100)+'%';
+ update();
+};
+for(let el of document.querySelectorAll('.tools input,.tools select'))el.onchange=update;
 $('reset').onclick=reset;$('topview').onclick=()=>{orientation=null;setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};const proof=$('proof'),preview=$('preview');
 function previewPNG(){
  const png=draw(true);
@@ -538,11 +603,11 @@ $('saveFull').onclick=$('save').onclick=()=>{
 proof.onchange=previewPNG;
 $('cancelProof').onclick=()=>proof.close();
 $('confirm').onclick=()=>{
- const a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-${$('framing').value}-v30.png`;
+ const a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-${$('framing').value}-v31.png`;
  a.href=preview.src;a.click();proof.close();
 };
 proof.onclose=()=>preview.removeAttribute('src');
-$('scale').onchange=()=>{if(mode==='cost')viewport(1,0,0);update()};
+$('scale').onchange=()=>{windows2.delete('cost');if(mode==='cost')viewport(1,0,0);update()};
 function hit(e){let b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(showProjection()&&points.some(o=>projected(o.r)&&Math.hypot(o.p[0]-x,o.p[1]-y)<11))return persistent;const box=boxes.find(o=>x>=o.left&&x<=o.left+o.width&&Math.abs(y-o.cy)<=7);if(box)return box.r;return points.map(({r,p})=>[r,Math.hypot(p[0]-x,p[1]-y)]).reverse().sort((a,b)=>a[1]-b[1]).find(a=>a[1]<12)?.[0]}
 const contacts=new Map();
 function midpoint(){
@@ -629,7 +694,7 @@ c.onwheel=e=>{if(mode!=='space'){
  e.preventDefault();magnify(Math.exp(-e.deltaY*.0015),clamp((e.offsetX-46)/(c.clientWidth-84)),clamp((c.clientHeight-61-e.offsetY)/(c.clientHeight-137)));
  }else if(!plane){e.preventDefault();if(!drag)zoom3(zoom*Math.exp(-e.deltaY*.001))}};
 const viewer=$('viewer'),full=$('full');
-$('dock').after($('zoomTools'),$('reset'));
+$('views').after($('pointSet'));$('dock').after($('zoomTools'),$('reset'));
 function fullscreenState(on){
  viewer.classList.toggle('expanded',on);
  full.textContent=on?'退出全屏':'⛶ 全屏';
