@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v23</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v24</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1640px;padding:2vw;color:#172e39;background:#f3f6f5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-size:clamp(21px,2.3vw,34px);margin:3px 0 10px}small,footer,summary{color:#52647a}b,.front{color:#006960}small{letter-spacing:1px}button,select,input{font:inherit;cursor:pointer;accent-color:#006960}button,select{background:white;color:inherit;border:1px solid #d4dfde;border-radius:8px;padding:7px 12px}button:hover,tr:hover{background:#edf7f4}button.active,#save{background:#006960;color:white;border-color:#006960}nav{margin:10px 0 16px}main{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px}section,aside{min-width:0;background:white;border:1px solid #dce5e2;border-radius:16px;padding:15px}.tools{font-size:13px}.tools label{white-space:nowrap}canvas{display:block;width:100%;height:clamp(440px,64vh,850px);touch-action:none;cursor:grab}.stage{position:relative}#tip{position:absolute;pointer-events:none;background:#132f38;color:white;padding:8px 12px;border-radius:8px;font-size:12px;white-space:pre-line}#detail{background:#eaf5f1;padding:12px;border-radius:10px;min-height:102px;font-size:13px}#list{overflow:auto;max-height:55vh}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap;text-align:right}th{position:sticky;top:0;background:white}td,th{padding:8px 3px;border-bottom:1px solid #ebefef}td:first-child,th:first-child{text-align:left}tr,summary{cursor:pointer}.chosen{background:#fff1da}footer{margin:14px 0;font-size:13px}#stats{margin-left:auto}#missing{columns:2}#hint{color:#52647a;font-size:13px}h3{margin:12px 0 6px}@media(max-width:960px){main{grid-template-columns:1fr}#stats{margin:0}canvas{height:54vh}section,aside{padding:9px}#missing{columns:1}nav{gap:4px}button{padding:6px 8px}}
 #detail{height:110px;overflow:auto}#list{overflow-anchor:none}#readout{height:48px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#164f52;background:#f2f8f7;border-radius:7px;padding:0 10px}canvas{min-height:510px;height:clamp(510px,71vh,900px)}#tags{max-width:145px}
 #legend{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0;font-size:12px}#legend button{padding:3px 8px;border-radius:16px}#legend button:before,td:first-child:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--ink)}#legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:650}#legend button:disabled{opacity:.36;cursor:default}#toggle[aria-pressed=true]{background:#e6f4f0;color:#005549;border-color:#7aafa7}#toggle{min-width:8em}#tags:disabled{opacity:.55}#rows .front{color:#172e39;font-weight:600}#rows .muted{color:#72818c}#rows .chosen{color:#713512}#rows td:first-child:before{border-radius:2px;width:4px;height:12px;vertical-align:middle}select{max-width:100%}#persistent[aria-pressed=true]{background:#006960;color:white}#persistent:disabled{opacity:.5;cursor:default}#rangeNote{font-size:13px;color:#455b68;margin:7px 0;min-height:2em}#persistent{min-width:130px}[data-plane][aria-pressed=true]{color:white;background:#006960}#shapes{font-size:13px;line-height:1.9;margin-bottom:6px;color:#344862}.export{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px}.export label{white-space:nowrap}#fade[aria-pressed=true]{background:#e6f4f0;border-color:#7aafa7;color:#005549}#mesh[aria-pressed=true],#curve[aria-pressed=true]{background:#006960;color:white}#grip{display:none}body{max-width:none}main.wide{grid-template-columns:1fr}main.wide #grip{display:none}
 @media(min-width:961px){main{grid-template-columns:minmax(0,1fr) 16px clamp(235px,var(--side,375px),45%);gap:0}#grip{display:grid;place-items:center;touch-action:none;cursor:col-resize}#grip:before{content:'';height:74px;width:5px;border-radius:4px;background:#92ada8}#grip:hover:before{background:#006960}main.wide aside{margin-top:16px}}
-#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}</style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v23</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>↓ 导出 PNG</button></div></header>
+#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}</style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v24</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>↓ 导出 PNG</button></div></header>
 <nav><button data-m=space>三目标前沿</button><button data-m=speed>智能 × 速度</button><button data-m=cost>智能 × 成本</button><b id=stats></b></nav>
-<main><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=rotation role=group aria-label="旋转模式"><button data-orbit=axis aria-pressed=true title="按起拖方向锁定水平或垂直旋转">纯正交</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>展开画布</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
+<main class=wide><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=rotation role=group aria-label="旋转模式"><button data-orbit=axis aria-pressed=true title="每次起拖自动选轴，松手后重新判断">自动锁轴</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>恢复分栏</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
 <aside><div id=detail aria-live=polite></div><h3>模型与档位　<small>按智能降序</small></h3><div id=list><table><thead><tr><th>GPT · 档位</th><th>智能</th><th>速度</th><th>成本 $</th></tr></thead><tbody id=rows></tbody></table></div></aside></main>
 <footer><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">AA · GPT-6.3 Astra</a>：Persistent 速度为「–」，不借用 Max 的 59.70 tokens/s。<details><summary id=miss></summary><div id=missing></div></details>前沿判据：在当前比较的指标中，没有其他档位每项都不差且至少一项更好。二维视图忽略第三项并重新计算。淡线只连接同模型相邻常规档位；插值面朝高 Z 的一侧为青蓝色，背面为橙色。插值面仅连接三维前沿样本，不代表可实现配置。速度为 AA 输出 tokens/s，成本为美元/任务，非本机实测。</footer>
 <script>
@@ -74,6 +74,17 @@ function basis(){
  const C=Math.cos(yaw),S=Math.sin(yaw),P=Math.sin(pitch),Q=Math.cos(pitch);
  return [[C,S,0],[-S*P,C*P,Q],[-S*Q,C*Q,-P]];
 }
+function chooseAxis([right,up],dx,dy){
+ // 选投影切向与起拖手势最一致的轴，避免选到朝向屏幕的短轴。
+ let best=null;
+ for(let axis=0;axis<3;axis++){
+  const x=up[axis],y=right[axis],len=Math.hypot(x,y);
+  if(len<.15)continue;
+  const score=Math.abs(x*dx+y*dy)/Math.sqrt(len);
+  if(!best||score>best.score)best={axis,x:x/len,y:y/len,score};
+ }
+ return best;
+}
 let orbitMode='axis';
 const orbitButtons=document.querySelectorAll('[data-orbit]');
 for(const button of orbitButtons)button.onclick=()=>{
@@ -81,6 +92,16 @@ for(const button of orbitButtons)button.onclick=()=>{
  for(const item of orbitButtons)item.setAttribute('aria-pressed',String(item===button));
  update(true);
 };
+function spinAround(frame,axis,angle){
+ // 右乘数据坐标系旋转矩阵，选定轴所在列不参与混合。
+ const i=(axis+1)%3,j=(axis+2)%3,c=Math.cos(angle),s=Math.sin(angle);
+ return frame.map(row=>{
+  const next=row.slice();
+  next[i]=row[i]*c-row[j]*s;
+  next[j]=row[i]*s+row[j]*c;
+  return next;
+ });
+}
 function orbit([right,up,depth],dx,dy){
  // 在相机空间内依次绕竖轴、横轴转动，不在屏幕平面滚转。
  const mix=(a,b,t)=>a.map((v,i)=>v*Math.cos(t)+b[i]*Math.sin(t));
@@ -149,7 +170,7 @@ function draw(exporting=false){
  function text(t,x,y,col='#52647a',align='center',font='12px sans-serif'){g.fillStyle=col;g.font=font;g.textAlign=align;g.fillText(t,x,y,w-12)}
  const title=plane?(plane==='speed'?'三目标 · 右视 · 速度':'三目标 · 正视 · 成本'):document.querySelector('.active').textContent;
  const shortHeader=space&&$('mesh').checked&&w<520;
- text(shortHeader?'GPT · 三目标 v23':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v23`,6,19,'#172e39','left','bold 14px sans-serif');
+ text(shortHeader?'GPT · 三目标 v24':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v24`,6,19,'#172e39','left','bold 14px sans-serif');
  text(`实心前沿 ${valid().filter(front).length}   ${$('only').checked?'':'空心被支配 '+valid().filter(r=>!front(r)).length}   ${axisMode==='speed'?'':(log?'对数':'线性')+' ≤ $'+cap+(includeP?' · 含 Persistent 成本':' · 不含 Persistent')} ${space&&$('mesh').checked?'· 插值仅示意':''}`,6,41,'#006960','left');
  if(space){
   // 刻度和轴名使用同一投影；随相机选择靠近观察者的底边。
@@ -315,7 +336,7 @@ function update(keepRows=false){hoverModel=null;tip.hidden=true;$('zoomTools').h
  $('stats').textContent=`${a.length} 个可比档位中，${f.length} 个位于前沿`;
  $('miss').textContent=`筛选后 ${cohort().length} 个档位 · 缺数据 ${cohort().length-a.length} 个（展开查看缺失指标）`;
  $('missing').replaceChildren(...cohort().filter(r=>!a.includes(r)).map(r=>{let p=document.createElement('div');p.textContent=name(r)+'：缺 '+['智能','速度','成本'].filter((_,i)=>r[['index','speed','cost'][i]]==null).join('、');return p}));
- $('hint').textContent=plane?'实心点表示三目标前沿，绿色虚线表示对应二维前沿。拖动返回自由旋转；上方二维页签按两项指标重新计算前沿。':(mode==='space'?(orbitMode==='axis'?'纯正交：每次拖动只转一个方向':'自由旋转：可斜向拖动')+' · 滚轮缩放 · ':'滚轮缩放 · 拖动平移 · 点击百分比恢复全图。')+'点击标记、标签或表格行查看支配关系，位置保持不变。';
+ $('hint').textContent=plane?'实心点表示三目标前沿，绿色虚线表示对应二维前沿。拖动按当前旋转模式返回三维；上方二维页签按两项指标重新计算前沿。':(mode==='space'?(orbitMode==='axis'?'自动锁轴：起拖时选轴，松手后重新判断':'自由旋转：可斜向拖动')+' · 滚轮缩放 · ':'滚轮缩放 · 拖动平移 · 点击百分比恢复全图。')+'点击标记、标签或表格行查看支配关系，位置保持不变。';
  $('detail').textContent=projected(sel)?name(sel)+' ｜ '+info(sel)+' ｜ 速度未知，星标仅为投影。':sel?name(sel)+' ｜ '+info(sel)+' ｜ '+(front(sel)?'前沿点：没有其他档位支配它。':'支配它的前沿档位：'+V[mode][sel.id].map(i=>name(D[i])).join('、')):'前沿档位之间各有取舍。选中空心标记，可查看哪些前沿档位在当前指标上全面不差，且至少一项更优。';
  if(focusModel&&!s.some(r=>r.model===focusModel))focusModel=null;
  for(const b of $('legend').children){b.disabled=!s.some(r=>r.model===b.dataset.model);b.setAttribute('aria-pressed',String(focusModel===b.dataset.model))}
@@ -325,7 +346,7 @@ function update(keepRows=false){hoverModel=null;tip.hidden=true;$('zoomTools').h
 function pick(r){if(r&&dim(r))focusModel=null;sel=r===sel?null:r;update(true)}
 function reset(){mag=1;left2=low2=0;$('fit').textContent='100%';orientation=null;setPlane(null);yaw=.24;pitch=.19;zoom=1;sel=null;focusModel=null;update()}
 for(let b of document.querySelectorAll('[data-m]'))b.onclick=()=>{mode=b.dataset.m;reset()};for(let el of document.querySelectorAll('.tools input,.tools select'))el.onchange=update;
-$('reset').onclick=reset;$('topview').onclick=()=>{orientation=null;setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};$('save').onclick=()=>{let a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-v23.png`;a.href=draw(true).toDataURL();a.click()};
+$('reset').onclick=reset;$('topview').onclick=()=>{orientation=null;setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};$('save').onclick=()=>{let a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-v24.png`;a.href=draw(true).toDataURL();a.click()};
 $('scale').onchange=()=>{if(mode==='cost')viewport(1,0,0);update()};
 function hit(e){let b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(showProjection()&&points.some(o=>projected(o.r)&&Math.hypot(o.p[0]-x,o.p[1]-y)<11))return persistent;const box=boxes.find(o=>x>=o.left&&x<=o.left+o.width&&Math.abs(y-o.cy)<=7);if(box)return box.r;return points.map(({r,p})=>[r,Math.hypot(p[0]-x,p[1]-y)]).reverse().sort((a,b)=>a[1]-b[1]).find(a=>a[1]<12)?.[0]}
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);hoverPoint(null);readout(sel);drag=[e.clientX,e.clientY,yaw,pitch,false,orientation||basis(),left2,low2];tip.hidden=true};
@@ -333,10 +354,14 @@ c.onpointermove=e=>{if(drag){let [x,y,a,b]=drag;if(Math.hypot(x-e.clientX,y-e.cl
  viewport(mag,drag[6]-(e.clientX-x)/(mag*(c.clientWidth-84)),drag[7]+(e.clientY-y)/(mag*(c.clientHeight-137)));
  }else if(mode==='space'&&drag[4]){const wasPlane=!!plane;if(wasPlane)setPlane(null);
  const dx=e.clientX-x,dy=e.clientY-y;
- // 一次拖动只判一次主方向，避免斜向移动时切轴。
- if(orbitMode==='axis'&&!drag.axis)drag.axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';
- orientation=orbit(drag[5],drag.axis==='y'?0:dx/160,drag.axis==='x'?0:dy/160);
- if(wasPlane)update(true);else draw()}return}
+ if(orbitMode==='axis'){
+  drag.lock??=chooseAxis(drag[5],dx,dy);
+  const lock=drag.lock;
+  orientation=spinAround(drag[5],lock.axis,(dx*lock.x+dy*lock.y)/160);
+ }else orientation=orbit(drag[5],dx/160,dy/160);
+ if(wasPlane)update(true);else draw();
+ if(drag.lock)$('readout').textContent='本次保持方向：'+['X · 成本','Y · 速度','Z · 智能'][drag.lock.axis];
+ }return}
  let r=hit(e);hoverPoint(r);if(mode==='space'){c.style.cursor=r?'pointer':'grab';readout(r||sel);
  tip.hidden=!r;
  if(r){
@@ -348,7 +373,7 @@ c.onpointermove=e=>{if(drag){let [x,y,a,b]=drag;if(Math.hypot(x-e.clientX,y-e.cl
   tip.style.top=Math.max(0,Math.min(c.clientHeight-th,y>th+10?y-th-9:y+10))+'px';
  }
  return}tip.hidden=!r;if(r){tip.textContent=name(r)+'  '+(front(r)?'实心前沿':'空心被支配')+'\n'+info(r);tip.style.left=Math.max(0,Math.min(e.offsetX+12,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,e.offsetY-66)+'px'}};
-c.onpointerleave=()=>{hoverPoint(null);tip.hidden=true;readout(sel)};c.onpointercancel=()=>drag=null;c.onpointerup=e=>{if(drag&&!drag[4])pick(hit(e)||null);drag=null};c.onwheel=e=>{if(mode!=='space'){
+c.onpointerleave=()=>{hoverPoint(null);tip.hidden=true;readout(sel)};c.onpointercancel=()=>{drag=null;readout(sel)};c.onpointerup=e=>{if(drag&&!drag[4])pick(hit(e)||null);drag=null;readout(sel)};c.onwheel=e=>{if(mode!=='space'){
  e.preventDefault();magnify(Math.exp(-e.deltaY*.0015),clamp((e.offsetX-46)/(c.clientWidth-84)),clamp((c.clientHeight-61-e.offsetY)/(c.clientHeight-137)));
  }else if(!plane){e.preventDefault();hoverModel=null;readout(sel);zoom=Math.max(.6,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));tip.hidden=true;draw()}};
 update();new ResizeObserver(()=>{tip.hidden=true;hoverModel=null;draw()}).observe(c);
