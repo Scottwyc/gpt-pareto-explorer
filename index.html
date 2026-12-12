@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v27</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v28</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1640px;padding:2vw;color:#172e39;background:#f3f6f5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-size:clamp(21px,2.3vw,34px);margin:3px 0 10px}small,footer,summary{color:#52647a}b,.front{color:#006960}small{letter-spacing:1px}button,select,input{font:inherit;cursor:pointer;accent-color:#006960}button,select{background:white;color:inherit;border:1px solid #d4dfde;border-radius:8px;padding:7px 12px}button:hover,tr:hover{background:#edf7f4}button.active,#save{background:#006960;color:white;border-color:#006960}nav{margin:10px 0 16px}main{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px}section,aside{min-width:0;background:white;border:1px solid #dce5e2;border-radius:16px;padding:15px}.tools{font-size:13px}.tools label{white-space:nowrap}canvas{display:block;width:100%;height:clamp(440px,64vh,850px);touch-action:none;cursor:grab}.stage{position:relative}#tip{position:absolute;pointer-events:none;background:#132f38;color:white;padding:8px 12px;border-radius:8px;font-size:12px;white-space:pre-line}#detail{background:#eaf5f1;padding:12px;border-radius:10px;min-height:102px;font-size:13px}#list{overflow:auto;max-height:55vh}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap;text-align:right}th{position:sticky;top:0;background:white}td,th{padding:8px 3px;border-bottom:1px solid #ebefef}td:first-child,th:first-child{text-align:left}tr,summary{cursor:pointer}.chosen{background:#fff1da}footer{margin:14px 0;font-size:13px}#stats{margin-left:auto}#missing{columns:2}#hint{color:#52647a;font-size:13px}h3{margin:12px 0 6px}@media(max-width:960px){main{grid-template-columns:1fr}#stats{margin:0}canvas{height:54vh}section,aside{padding:9px}#missing{columns:1}nav{gap:4px}button{padding:6px 8px}}
 #detail{height:110px;overflow:auto}#list{overflow-anchor:none}#readout{height:48px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#164f52;background:#f2f8f7;border-radius:7px;padding:0 10px}canvas{min-height:510px;height:clamp(510px,71vh,900px)}#tags{max-width:145px}
 #legend{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0;font-size:12px}#legend button{padding:3px 8px;border-radius:16px}#legend button:before,td:first-child:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--ink)}#legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:650}#legend button:disabled{opacity:.36;cursor:default}#toggle[aria-pressed=true]{background:#e6f4f0;color:#005549;border-color:#7aafa7}#toggle{min-width:8em}#tags:disabled{opacity:.55}#rows .front{color:#172e39;font-weight:600}#rows .muted{color:#72818c}#rows .chosen{color:#713512}#rows td:first-child:before{border-radius:2px;width:4px;height:12px;vertical-align:middle}select{max-width:100%}#persistent[aria-pressed=true]{background:#006960;color:white}#persistent:disabled{opacity:.5;cursor:default}#rangeNote{font-size:13px;color:#455b68;margin:7px 0;min-height:2em}#persistent{min-width:130px}[data-plane][aria-pressed=true]{color:white;background:#006960}#shapes{font-size:13px;line-height:1.9;margin-bottom:6px;color:#344862}.export{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px}.export label{white-space:nowrap}#fade[aria-pressed=true]{background:#e6f4f0;border-color:#7aafa7;color:#005549}#mesh[aria-pressed=true],#curve[aria-pressed=true]{background:#006960;color:white}#grip{display:none}body{max-width:none}main.wide{grid-template-columns:1fr}main.wide #grip{display:none}
 @media(min-width:961px){main{grid-template-columns:minmax(0,1fr) 16px clamp(235px,var(--side,375px),45%);gap:0}#grip{display:grid;place-items:center;touch-action:none;cursor:col-resize}#grip:before{content:'';height:74px;width:5px;border-radius:4px;background:#92ada8}#grip:hover:before{background:#006960}main.wide aside{margin-top:16px}}
-#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}#pan[aria-pressed=true]{background:#006960;color:white}#panTools button:disabled{opacity:.45;cursor:default}#normal{min-width:5em}</style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v27</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>↓ 导出 PNG</button></div></header>
+#rotation button[aria-pressed=true]{background:#006960;color:white}#rotation{white-space:nowrap}#pan[aria-pressed=true]{background:#006960;color:white}#panTools button:disabled{opacity:.45;cursor:default}#normal{min-width:5em}#dock:not([hidden]){display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:4px 0 0 auto;padding:5px;border-radius:12px;background:#f1f6f5;border:1px solid #dce5e2;font-size:13px}#dock button{min-width:35px;min-height:35px;padding:5px 9px}#dock span:not([hidden]){display:flex;gap:4px;flex-wrap:wrap}#tip{max-width:96%;width:max-content;padding:5px 8px;box-shadow:0 2px 8px #10293620}#tip:before{content:'';position:absolute;height:1px;background:var(--line);width:var(--len,0px);left:var(--x);top:var(--y);transform-origin:left;transform:rotate(var(--angle));pointer-events:none}@media(max-width:650px){#dock button{min-height:40px;min-width:40px}#dock:not([hidden]){gap:4px}} #bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}#full{white-space:nowrap;background:#183e4b;color:white}#viewer{background:white;min-width:0}#viewer.expanded{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;width:100%;height:100dvh;padding:5px}#viewer.expanded .stage{flex:1;min-height:0}#viewer.expanded canvas{height:100%;min-height:0}#viewer.expanded #bar{flex:none;max-height:28dvh;overflow:auto}#viewer.expanded #dock{margin:0}#viewer.expanded #full{position:sticky;bottom:0}body:has(#viewer.expanded){overflow:hidden}@media(max-width:900px),(max-height:540px){#bar{flex-wrap:nowrap}#dock:not([hidden]){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;min-width:0}#dock span:not([hidden]){flex-wrap:nowrap}#dock>*{flex:none;white-space:nowrap}#full{flex:none;min-height:40px}} </style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v28</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>↓ 导出 PNG</button></div></header>
 <nav><button data-m=space>三目标前沿</button><button data-m=speed>智能 × 速度</button><button data-m=cost>智能 × 成本</button><b id=stats></b></nav>
-<main class=wide><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=rotation role=group aria-label="旋转模式"><button data-orbit=turn aria-pressed=true title="横拖转向，竖拖俯仰，保持直立">转台</button> <button data-orbit=axis aria-pressed=false title="每次起拖自动选轴，松手后重新判断">自动锁轴</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><span id=panTools><button id=smaller aria-label="三维缩小">−</button> <button id=normal title="恢复标准大小">100%</button> <button id=larger aria-label="三维放大">＋</button> <button id=pan aria-pressed=false title="放大后拖动平移，也可按住 Shift 拖动">平移</button> <button id=center3>回中</button></span><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>恢复分栏</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div id=gestureHint style="font-size:13px;color:#455b68;padding:6px 0"></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
+<main class=wide><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=true>Pareto 面：开</button><button id=curve aria-pressed=true>Pareto 线：开</button><span id=zoomTools hidden><button id=minus aria-label="缩小">−</button> <button id=fit title="恢复全图">100%</button> <button id=plus aria-label="放大">＋</button></span><button id=wide>恢复分栏</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div id=gestureHint style="font-size:13px;color:#455b68;padding:6px 0"></div><div id=viewer><div id=bar><div id=dock role=toolbar aria-label="三维视角与缩放"><span id=rotation role=group aria-label="旋转模式"><button data-orbit=turn aria-pressed=true title="横拖转向，竖拖俯仰，保持直立">转台</button> <button data-orbit=axis aria-pressed=false title="每次起拖自动选轴，松手后重新判断">自动锁轴</button> <button data-orbit=free aria-pressed=false title="允许同时转向和俯仰">自由旋转</button></span><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><span id=panTools><button id=smaller aria-label="三维缩小">−</button> <button id=normal title="恢复标准大小">100%</button> <button id=larger aria-label="三维放大">＋</button> <button id=pan aria-pressed=false title="放大后拖动平移，也可按住 Shift 拖动">平移</button> <button id=center3>回中</button></span></div><button id=full aria-pressed=false>⛶ 全屏</button></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div></div><div id=hint></div></section><div id=grip role=separator tabindex=0 aria-label="左右拖动调整画布宽度" aria-orientation=vertical title="左右拖动调整宽度，双击还原"></div>
 <aside><div id=detail aria-live=polite></div><h3>模型与档位　<small>按智能降序</small></h3><div id=list><table><thead><tr><th>GPT · 档位</th><th>智能</th><th>速度</th><th>成本 $</th></tr></thead><tbody id=rows></tbody></table></div></aside></main>
 <footer><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">AA · GPT-6.3 Astra</a>：Persistent 速度为「–」，不借用 Max 的 59.70 tokens/s。<details><summary id=miss></summary><div id=missing></div></details>前沿判据：在当前比较的指标中，没有其他档位每项都不差且至少一项更好。二维视图忽略第三项并重新计算。淡线只连接同模型相邻常规档位；插值面朝高 Z 的一侧为青蓝色，背面为橙色。插值面仅连接三维前沿样本，不代表可实现配置。速度为 AA 输出 tokens/s，成本为美元/任务，非本机实测。</footer>
 <script>
@@ -21,7 +21,7 @@ const maximum=()=>Math.max(...cohort().map(r=>r.cost??0));
 const ceiling=()=>2*Math.ceil(maximum()/2);
 const valid=()=>cohort().filter(r=>r.id in V[mode]),front=r=>V[mode][r.id]?.length===0,shown=()=>valid().filter(r=>!$('only').checked||front(r));
 let labelsOn=false,focusModel=null;
-const palette={'gpt-5-6-luna':'#225bcb','gpt-6-luna':'#008267','gpt-6-1-sol':'#bc4016','gpt-5-6-terra':'#8551bc','gpt-5-6-sol':'#a27000','gpt-6-astra':'#00819d','gpt-6-1-terra':'#b52c79','gpt-6-2-astra':'#465169','gpt-6-2-sol':'#597a11','gpt-6-3-astra':'#be2338'};
+const palette={'gpt-5-6-luna':'#823c23','gpt-6-luna':'#0086aa','gpt-6-1-sol':'#1550d5','gpt-5-6-terra':'#ac7300','gpt-5-6-sol':'#00865a','gpt-6-astra':'#803acf','gpt-6-1-terra':'#c72883','gpt-6-2-astra':'#d43c16','gpt-6-2-sol':'#719108','gpt-6-3-astra':'#18283b'};
 const ink=r=>palette[r.model],dim=r=>focusModel!==null&&focusModel!==r.model;
 const models=Object.keys(palette).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 const titleFor=m=>name(D.find(r=>r.model===m)).split(' · ')[0];
@@ -176,7 +176,43 @@ function hoverPoint(r){
  hoverModel=next;
  draw();
 }
+let surfaces=[],segments=[],placed=null;
+function placeTip(r,x,y){
+ if(placed===r&&!tip.hidden)return;
+ placed=r;
+ const w=c.clientWidth,h=c.clientHeight,tw=tip.offsetWidth,th=tip.offsetHeight;
+ let best=Infinity,bx=0,by=0;
+ // 以投影后的三角面和线段为障碍；在节点四周由近到远找空位。
+ const cross=(a,b,u,v)=>(b[0]-a[0])*(v-a[1])-(b[1]-a[1])*(u-a[0]);
+ for(const gap of [14,34,60,96,140,196,264])for(let k=0;k<16;k++){
+  const t=k*Math.PI/8;
+  const l=Math.min(w-tw-3,Math.max(3,x-tw/2+(tw/2+gap)*Math.cos(t)));
+  const top=Math.min(h-th-3,Math.max(48,y-th/2+(th/2+gap)*Math.sin(t)));
+  const R=l+tw,B=top+th;
+  const dx=Math.max(l-x,0,x-R),dy=Math.max(top-y,0,y-B);
+  if(Math.hypot(dx,dy)<11)continue;
+  let score=Math.hypot(dx,dy)+.12*Math.hypot(l+tw/2-x,top+th/2-y);
+  if(score>=best)continue;
+  for(const {p:[u,v]} of points)if(u>l-8&&u<R+8&&v>top-8&&v<B+8)score+=240;
+  for(const box of boxes)if(box.left<R&&box.left+box.width>l&&box.cy+8>top&&box.cy-8<B)score+=85;
+  for(const [a,b] of segments){
+   if(Math.max(a[0],b[0])<l||Math.min(a[0],b[0])>R||Math.max(a[1],b[1])<top||Math.min(a[1],b[1])>B)continue;
+   const signs=[cross(a,b,l,top),cross(a,b,R,top),cross(a,b,l,B),cross(a,b,R,B)];
+   if(Math.min(...signs)<=0&&Math.max(...signs)>=0)score+=120;
+  }
+  if(score>=best)continue;
+  for(let u=l+3;u<R;u+=8)for(let v=top+3;v<B;v+=7){
+   if(surfaces.some(([a,b,c])=>{const A=cross(a,b,u,v),B=cross(b,c,u,v),C=cross(c,a,u,v);return (A>0&&B>0&&C>0)||(A<0&&B<0&&C<0)}))score+=9;
+  }
+  if(score<best){best=score;bx=l;by=top}
+ }
+ tip.style.left=bx+'px';tip.style.top=by+'px';
+ const u=Math.max(bx,Math.min(x,bx+tw)),v=Math.max(by,Math.min(y,by+th));
+ const vars={x:(u-bx-4)+'px',y:(v-by)+'px',len:Math.max(0,Math.hypot(x-u,y-v)-9)+'px',angle:Math.atan2(y-v,x-u)+'rad',line:ink(r)+'99'};
+ for(const [key,value] of Object.entries(vars))tip.style.setProperty('--'+key,value);
+}
 function draw(exporting=false){
+ if(!exporting){surfaces=[];segments=[];placed=null}
  const activeModel=(!exporting&&hoverModel)||focusModel||sel?.model;
  const hot=r=>activeModel===r.model;
  const muted=r=>!!activeModel&&!hot(r);
@@ -208,7 +244,7 @@ function draw(exporting=false){
  function text(t,x,y,col='#52647a',align='center',font='12px sans-serif'){g.fillStyle=col;g.font=font;g.textAlign=align;g.fillText(t,x,y,w-12)}
  const title=plane?(plane==='speed'?'三目标 · 右视 · 速度':'三目标 · 正视 · 成本'):document.querySelector('.active').textContent;
  const shortHeader=space&&$('mesh').checked&&w<520;
- text(shortHeader?'GPT · 三目标 v27':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v27`,6,19,'#172e39','left','bold 14px sans-serif');
+ text(shortHeader?'GPT · 三目标 v28':`GPT  /  ${title}${plane&&$('curve').checked?' / 二维前沿线':''}   ·   AA 2026-12-12   v28`,6,19,'#172e39','left','bold 14px sans-serif');
  text(`实心前沿 ${valid().filter(front).length}   ${$('only').checked?'':'空心被支配 '+valid().filter(r=>!front(r)).length}   ${axisMode==='speed'?'':(log?'对数':'线性')+' ≤ $'+cap+(includeP?' · 含 Persistent 成本':' · 不含 Persistent')} ${space&&$('mesh').checked?'· 插值仅示意':''}`,6,41,'#006960','left');
  if(space){
   // 刻度和轴名使用同一投影；随相机选择靠近观察者的底边。
@@ -232,6 +268,7 @@ function draw(exporting=false){
     return {p,facing,d:p.reduce((s,q)=>s+q[2],0)};
    }).sort((a,b)=>b.d-a.d);
    for(const {p,facing} of facets){
+    if(!exporting)surfaces.push(p);
     const rgb=facing>=0?'0,128,157':'199,89,20';
     path(p,`rgba(${rgb},${.12+.24*Math.abs(facing)})`,1,true);
     path([...p,p[0]],`rgba(${rgb},.34)`,.85);
@@ -257,11 +294,12 @@ function draw(exporting=false){
   }
   text('智能 ↑',26,63);text(axisMode==='cost'?'← 成本 $/任务 · 越低越好':'速度 tokens/s · 越高越好 →',w/2,h-12);
   g.save();g.beginPath();g.rect(36,66,w-64,h-117);g.clip();
-  if($('curve').checked){g.setLineDash([5,4]);path(cohort().filter(r=>V[axisMode][r.id]?.length===0).sort((a,b)=>a[axisMode]-b[axisMode]).map(pos),'#006960',2);g.setLineDash([])}
+  if($('curve').checked){g.setLineDash([5,4]);const chain=cohort().filter(r=>V[axisMode][r.id]?.length===0).sort((a,b)=>a[axisMode]-b[axisMode]).map(pos);if(!exporting)for(let i=1;i<chain.length;i++)segments.push([chain[i-1],chain[i]]);path(chain,'#006960',2);g.setLineDash([])}
  }
  function modelLine(r,q,color,width){
   g.save();
   if(muted(r))g.globalAlpha=.3;
+  if(!exporting)segments.push([pos(r),pos(q)]);
   path([pos(r),pos(q)],color,width);
   g.restore();
  }
@@ -365,7 +403,7 @@ function draw(exporting=false){
   return result;
  }
  return can}
-function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('zoomTools').hidden=mode==='space';$('rotation').hidden=mode!=='space';let a=valid(),f=a.filter(front),s=shown();
+function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('zoomTools').hidden=mode==='space';$('dock').hidden=mode!=='space';let a=valid(),f=a.filter(front),s=shown();
  $('persistent').disabled=mode==='speed';
  const note=includeP?(mode==='space'?'★ 为投影，沿速度轴的虚线表示速度未知，同色连线连接 Max。':$('only').checked?'Persistent 不在前沿，仅计入成本范围。':'已纳入 6.3 Astra · Persistent。'):'已排除 6.3 Astra · Persistent。';
  $('rangeNote').textContent=plane==='speed'?'右视 · 速度 · 横轴速度，纵轴智能。实心标记仍表示三目标前沿。':mode==='speed'?'Persistent 缺少速度，不参与速度比较。':`最高成本 $${fmt(maximum())}/任务 · 轴上限 $${ceiling()}　${note}`;
@@ -384,7 +422,7 @@ function update(keepRows=false){syncPan();hoverModel=null;tip.hidden=true;$('zoo
 function pick(r){if(r&&dim(r))focusModel=null;sel=r===sel?null:r;update(true)}
 function reset(){mag=1;left2=low2=0;$('fit').textContent='100%';orientation=null;setPlane(null);yaw=.24;pitch=.19;zoom=1;sel=null;focusModel=null;update()}
 for(let b of document.querySelectorAll('[data-m]'))b.onclick=()=>{mode=b.dataset.m;reset()};for(let el of document.querySelectorAll('.tools input,.tools select'))el.onchange=update;
-$('reset').onclick=reset;$('topview').onclick=()=>{orientation=null;setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};$('save').onclick=()=>{let a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-v27.png`;a.href=draw(true).toDataURL();a.click()};
+$('reset').onclick=reset;$('topview').onclick=()=>{orientation=null;setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};$('save').onclick=()=>{let a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-v28.png`;a.href=draw(true).toDataURL();a.click()};
 $('scale').onchange=()=>{if(mode==='cost')viewport(1,0,0);update()};
 function hit(e){let b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(showProjection()&&points.some(o=>projected(o.r)&&Math.hypot(o.p[0]-x,o.p[1]-y)<11))return persistent;const box=boxes.find(o=>x>=o.left&&x<=o.left+o.width&&Math.abs(y-o.cy)<=7);if(box)return box.r;return points.map(({r,p})=>[r,Math.hypot(p[0]-x,p[1]-y)]).reverse().sort((a,b)=>a[1]-b[1]).find(a=>a[1]<12)?.[0]}
 const contacts=new Map();
@@ -459,11 +497,9 @@ c.onpointermove=e=>{
   const [x,y]=points.find(o=>o.r===r).p;
   tip.textContent=symbols[r.tier]+' GPT-'+name(r);
   tip.style.borderLeft='4px solid '+ink(r);
-  const tw=tip.offsetWidth,th=tip.offsetHeight;
-  tip.style.left=Math.max(0,Math.min(c.clientWidth-tw,x+tw+14<c.clientWidth?x+13:x-tw-13))+'px';
-  tip.style.top=Math.max(0,Math.min(c.clientHeight-th,y>th+10?y-th-9:y+10))+'px';
+  placeTip(r,x,y);
  }
- return}tip.hidden=!r;if(r){tip.textContent=name(r)+'  '+(front(r)?'实心前沿':'空心被支配')+'\n'+info(r);tip.style.left=Math.max(0,Math.min(e.offsetX+12,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,e.offsetY-66)+'px'}};
+ return}tip.style.setProperty('--len','0px');tip.hidden=!r;if(r){tip.textContent=name(r)+'  '+(front(r)?'实心前沿':'空心被支配')+'\n'+info(r);tip.style.left=Math.max(0,Math.min(e.offsetX+12,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,e.offsetY-66)+'px'}};
 c.onpointerleave=()=>{hoverPoint(null);tip.hidden=true;readout(sel)};function finishPointer(e){
  contacts.delete(e.pointerId);
  if(e.type==='pointerup'&&drag&&!drag.pair&&!drag.right&&!drag[4])pick(hit(e)||null);
@@ -473,5 +509,20 @@ c.onpointercancel=c.onpointerup=finishPointer;
 c.onwheel=e=>{if(mode!=='space'){
  e.preventDefault();magnify(Math.exp(-e.deltaY*.0015),clamp((e.offsetX-46)/(c.clientWidth-84)),clamp((c.clientHeight-61-e.offsetY)/(c.clientHeight-137)));
  }else if(!plane){e.preventDefault();if(!drag)zoom3(zoom*Math.exp(-e.deltaY*.001))}};
+const viewer=$('viewer'),full=$('full');
+$('dock').after($('zoomTools'),$('reset'));
+function fullscreenState(on){
+ viewer.classList.toggle('expanded',on);
+ full.textContent=on?'退出全屏':'⛶ 全屏';
+ full.setAttribute('aria-pressed',String(on));
+ tip.hidden=true;hoverModel=null;
+}
+full.onclick=async()=>{
+ if(document.fullscreenElement===viewer){await document.exitFullscreen();return}
+ if(viewer.classList.contains('expanded')){fullscreenState(false);return}
+ try{await viewer.requestFullscreen()}catch{fullscreenState(true)}
+};
+document.addEventListener('fullscreenchange',()=>fullscreenState(document.fullscreenElement===viewer));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('expanded'))full.click()});
 update();new ResizeObserver(()=>{tip.hidden=true;hoverModel=null;draw()}).observe(c);
 </script></html>
