@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GPT · Pareto 前沿探索 v13</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1640px;padding:2vw;color:#172e39;background:#f3f6f5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{font-size:clamp(21px,2.3vw,34px);margin:3px 0 10px}small,footer,summary{color:#52647a}b,.front{color:#006960}small{letter-spacing:1px}button,select,input{font:inherit;cursor:pointer;accent-color:#006960}button,select{background:white;color:inherit;border:1px solid #d4dfde;border-radius:8px;padding:7px 12px}button:hover,tr:hover{background:#edf7f4}button.active,#save{background:#006960;color:white;border-color:#006960}nav{margin:10px 0 16px}main{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px}section,aside{min-width:0;background:white;border:1px solid #dce5e2;border-radius:16px;padding:15px}.tools{font-size:13px}.tools label{white-space:nowrap}canvas{display:block;width:100%;height:clamp(440px,64vh,850px);touch-action:none;cursor:grab}.stage{position:relative}#tip{position:absolute;pointer-events:none;background:#132f38;color:white;padding:8px 12px;border-radius:8px;font-size:12px;white-space:pre-line}#detail{background:#eaf5f1;padding:12px;border-radius:10px;min-height:102px;font-size:13px}#list{overflow:auto;max-height:55vh}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap;text-align:right}th{position:sticky;top:0;background:white}td,th{padding:8px 3px;border-bottom:1px solid #ebefef}td:first-child,th:first-child{text-align:left}tr,summary{cursor:pointer}.chosen{background:#fff1da}footer{margin:14px 0;font-size:13px}#stats{margin-left:auto}#missing{columns:2}#hint{color:#52647a;font-size:13px}h3{margin:12px 0 6px}@media(max-width:960px){main{grid-template-columns:1fr}#stats{margin:0}canvas{height:54vh}section,aside{padding:9px}#missing{columns:1}nav{gap:4px}button{padding:6px 8px}}
+#detail{height:110px;overflow:auto}#list{overflow-anchor:none}#readout{height:48px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#164f52;background:#f2f8f7;border-radius:7px;padding:0 10px}canvas{min-height:510px;height:clamp(510px,71vh,900px)}#tags{max-width:145px}
+#legend{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0;font-size:12px}#legend button{padding:3px 8px;border-radius:16px}#legend button:before,td:first-child:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--ink)}#legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:650}#legend button:disabled{opacity:.36;cursor:default}#toggle[aria-pressed=true]{background:#e6f4f0;color:#005549;border-color:#7aafa7}#toggle{min-width:8em}#tags:disabled{opacity:.55}#rows .front{color:#172e39;font-weight:600}#rows .muted{color:#72818c}#rows .chosen{color:#713512}#rows td:first-child:before{border-radius:2px;width:4px;height:12px;vertical-align:middle}select{max-width:100%}#persistent[aria-pressed=true]{background:#006960;color:white}#persistent:disabled{opacity:.5;cursor:default}#rangeNote{font-size:13px;color:#455b68;margin:7px 0;min-height:2em}#persistent{min-width:130px}[data-plane][aria-pressed=true]{color:white;background:#006960}#shapes{font-size:13px;line-height:1.9;margin-bottom:6px;color:#344862}.export{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px}.export label{white-space:nowrap}#fade[aria-pressed=true]{background:#e6f4f0;border-color:#7aafa7;color:#005549}#mesh[aria-pressed=true],#curve[aria-pressed=true]{background:#006960;color:white}</style><header><div><small>ARTIFICIAL ANALYSIS　 /　 2026-12-12　 <b>网页 v13</b></small><h1>GPT 的速度、成本与智能如何取舍？</h1></div><div class=export>PNG 包含<label><input type=checkbox id=modelKey checked>模型图例</label><label><input type=checkbox id=tierKey checked>档位图例</label><button id=save>↓ 导出 PNG</button></div></header>
+<nav><button data-m=space>三目标前沿</button><button data-m=speed>智能 × 速度</button><button data-m=cost>智能 × 成本</button><b id=stats></b></nav>
+<main><section><div class=tools><button id=toggle aria-pressed=false aria-controls=plot>显示点标签</button><label id=tagctl>范围 <select id=tags disabled><option value=all>全部前沿</option><option value=every>所有可见点</option><option value=family>选中模型各档</option><option value=one>仅选中点</option></select></label><button id=persistent aria-pressed=false aria-controls="plot rows" aria-describedby=rangeNote>Persistent：关</button><label>成本 <select id=scale><option value=linear selected>线性</option><option value=log>对数</option></select></label><button id=fade aria-pressed=true>淡化被支配点：开</button><label><input type=checkbox id=only>仅前沿</label><label><input type=checkbox id=lines checked>同模型连线（淡线）</label><button id=mesh aria-pressed=false>Pareto 面：关</button><button id=curve aria-pressed=true>Pareto 线：开</button><button data-plane=cost>正视 · 成本</button><button data-plane=speed>右视 · 速度</button><button id=topview>俯视</button><button id=reset>重置视角</button></div><div id=rangeNote role=status></div><div id=legend role=group aria-label="点击聚焦模型，再点取消"></div><div id=shapes>● Low　■ Medium　▲ High　✚ Xhigh　◆ Max　★ Persistent　<b>实心：前沿　空心：被支配</b></div><div id=readout></div><div class=stage><canvas id=plot aria-label="可旋转的 Pareto 图，数据见旁表"></canvas><div hidden id=tip></div></div><div id=hint></div></section>
+<aside><div id=detail aria-live=polite></div><h3>模型与档位　<small>按智能降序</small></h3><div id=list><table><thead><tr><th>GPT · 档位</th><th>智能</th><th>速度</th><th>成本 $</th></tr></thead><tbody id=rows></tbody></table></div></aside></main>
+<footer><details><summary id=miss></summary><div id=missing></div></details>前沿判据：在当前比较的指标中，没有其他档位每项都不差且至少一项更好。二维视图忽略第三项并重新计算。淡线只连接同模型相邻常规档位；插值面仅连接三维前沿样本，不代表可实现配置。速度为 AA 输出 tokens/s，成本为美元/任务，非本机实测。</footer>
+<script>
+const [D,V,F]=[[{"model": "gpt-5-6-luna", "tier": "max", "index": 23.7902433286348, "cost": 0.3440029187415267, "speed": 101.734122317166, "id": 0}, {"model": "gpt-5-6-luna", "tier": "xhigh", "index": null, "cost": null, "speed": 108.007906306477, "id": 1}, {"model": "gpt-5-6-luna", "tier": "high", "index": null, "cost": null, "speed": 99.2957756802344, "id": 2}, {"model": "gpt-5-6-luna", "tier": "medium", "index": null, "cost": null, "speed": 97.0005665906354, "id": 3}, {"model": "gpt-5-6-luna", "tier": "low", "index": null, "cost": null, "speed": 98.0353555730826, "id": 4}, {"model": "gpt-6-luna", "tier": "max", "index": 27.8552004938153, "cost": 0.20377026395429326, "speed": 148.72962629854, "id": 5}, {"model": "gpt-6-luna", "tier": "xhigh", "index": 23.4508728089378, "cost": 0.13504468508470946, "speed": 142.379090278484, "id": 6}, {"model": "gpt-6-luna", "tier": "high", "index": 21.4795221369633, "cost": 0.08449759856565832, "speed": 133.42952534295, "id": 7}, {"model": "gpt-6-luna", "tier": "medium", "index": 18.4542156192416, "cost": 0.04587822293141405, "speed": 132.076730389913, "id": 8}, {"model": "gpt-6-luna", "tier": "low", "index": 9.66610812336462, "cost": 0.005570110588520392, "speed": 117.313780484168, "id": 9}, {"model": "gpt-6-1-sol", "tier": "max", "index": 54.6592388643199, "cost": 1.458138214822144, "speed": 42.094769787062, "id": 10}, {"model": "gpt-6-1-sol", "tier": "xhigh", "index": 52.407714202786, "cost": 0.8517274043686609, "speed": 40.9966267981672, "id": 11}, {"model": "gpt-6-1-sol", "tier": "high", "index": 50.2786181431485, "cost": 0.6408015452555449, "speed": 43.8952530212197, "id": 12}, {"model": "gpt-6-1-sol", "tier": "medium", "index": 46.3468797067114, "cost": 0.380058297330621, "speed": 41.5333437647095, "id": 13}, {"model": "gpt-6-1-sol", "tier": "low", "index": 34.8029244314559, "cost": 0.17311726456810117, "speed": 44.9813094582001, "id": 14}, {"model": "gpt-5-6-terra", "tier": "max", "index": 32.242346264636, "cost": 3.8675021122192863, "speed": 94.0979594042801, "id": 15}, {"model": "gpt-5-6-terra", "tier": "xhigh", "index": null, "cost": null, "speed": 89.3040888103794, "id": 16}, {"model": "gpt-5-6-terra", "tier": "high", "index": null, "cost": null, "speed": 88.3237630407837, "id": 17}, {"model": "gpt-5-6-terra", "tier": "medium", "index": null, "cost": null, "speed": 90.7165650162698, "id": 18}, {"model": "gpt-5-6-terra", "tier": "low", "index": null, "cost": null, "speed": 88.7844771059388, "id": 19}, {"model": "gpt-5-6-sol", "tier": "max", "index": null, "cost": null, "speed": 109.608008108991, "id": 20}, {"model": "gpt-5-6-sol", "tier": "xhigh", "index": null, "cost": null, "speed": 108.543771026991, "id": 21}, {"model": "gpt-5-6-sol", "tier": "high", "index": null, "cost": null, "speed": 105.615160484133, "id": 22}, {"model": "gpt-5-6-sol", "tier": "medium", "index": null, "cost": null, "speed": 105.096051432324, "id": 23}, {"model": "gpt-5-6-sol", "tier": "low", "index": null, "cost": null, "speed": 99.1487539237229, "id": 24}, {"model": "gpt-6-astra", "tier": "max", "index": 56.8538559596797, "cost": 7.0941968466716965, "speed": 45.6601527892172, "id": 25}, {"model": "gpt-6-astra", "tier": "xhigh", "index": 55.3562519074731, "cost": 3.9127718562014864, "speed": 42.9301759490404, "id": 26}, {"model": "gpt-6-astra", "tier": "high", "index": 54.900343373011, "cost": 3.4493193675757365, "speed": 47.0494905523829, "id": 27}, {"model": "gpt-6-astra", "tier": "medium", "index": 51.7063545379264, "cost": 2.995046571854212, "speed": 48.7776921047568, "id": 28}, {"model": "gpt-6-astra", "tier": "low", "index": 43.4864974743676, "cost": 1.535823112733084, "speed": 47.6348234100649, "id": 29}, {"model": "gpt-6-1-terra", "tier": "max", "index": 51.3907865344692, "cost": 0.961108031081634, "speed": 61.8050311494748, "id": 30}, {"model": "gpt-6-1-terra", "tier": "xhigh", "index": 45.250051789066, "cost": 0.40068900166662513, "speed": 61.9235364774535, "id": 31}, {"model": "gpt-6-1-terra", "tier": "high", "index": 42.5354609722664, "cost": 0.2592796466169722, "speed": 61.4570733348753, "id": 32}, {"model": "gpt-6-1-terra", "tier": "medium", "index": 38.1147026172924, "cost": 0.16880458238389412, "speed": 59.1582226782471, "id": 33}, {"model": "gpt-6-1-terra", "tier": "low", "index": 29.4169280792131, "cost": 0.07133756205169729, "speed": 58.068366591941, "id": 34}, {"model": "gpt-6-2-astra", "tier": "max", "index": 62.189304109902, "cost": 3.9979061566801852, "speed": 38.2957873782743, "id": 35}, {"model": "gpt-6-2-astra", "tier": "xhigh", "index": 61.762252739159, "cost": 2.5211433764120375, "speed": 37.7408177775719, "id": 36}, {"model": "gpt-6-2-astra", "tier": "high", "index": 60.2902482358449, "cost": 2.073874957362806, "speed": 36.059379867693, "id": 37}, {"model": "gpt-6-2-astra", "tier": "medium", "index": 57.0491302643707, "cost": 1.6176877362867854, "speed": 37.8271731224191, "id": 38}, {"model": "gpt-6-2-astra", "tier": "low", "index": 45.6504174923967, "cost": 0.661705400010306, "speed": 36.9221207361599, "id": 39}, {"model": "gpt-6-2-sol", "tier": "max", "index": 57.2576209885477, "cost": 1.014379970300768, "speed": 55.1940792546622, "id": 40}, {"model": "gpt-6-2-sol", "tier": "xhigh", "index": 55.6340966236337, "cost": 0.6479676730055945, "speed": 56.1990052615427, "id": 41}, {"model": "gpt-6-2-sol", "tier": "high", "index": 54.8393607736891, "cost": 0.563644652221075, "speed": 54.3213784788258, "id": 42}, {"model": "gpt-6-2-sol", "tier": "medium", "index": 52.4252053351351, "cost": 0.40605590960076604, "speed": 56.9858197040659, "id": 43}, {"model": "gpt-6-2-sol", "tier": "low", "index": 40.552508943285, "cost": 0.18358471526572703, "speed": 56.5872645769885, "id": 44}, {"model": "gpt-6-3-astra", "tier": "persistent", "index": 62.9643205480681, "cost": 18.533979625345363, "speed": null, "id": 45}, {"model": "gpt-6-3-astra", "tier": "max", "index": 64.0301395661311, "cost": 6.130935592778814, "speed": 59.7007278754, "id": 46}, {"model": "gpt-6-3-astra", "tier": "xhigh", "index": 62.1655488842943, "cost": 2.737131988448035, "speed": 60.3922970610233, "id": 47}, {"model": "gpt-6-3-astra", "tier": "high", "index": 61.0519718589323, "cost": 1.9509681150025477, "speed": 56.893646918988, "id": 48}, {"model": "gpt-6-3-astra", "tier": "medium", "index": 57.2415063948594, "cost": 1.0135746106825076, "speed": 58.9470405572239, "id": 49}, {"model": "gpt-6-3-astra", "tier": "low", "index": 43.2449427404596, "cost": 0.3853994194389304, "speed": 53.4919896669091, "id": 50}], {"space": {"0": [5], "5": [], "6": [], "7": [], "8": [], "9": [], "10": [40, 41, 42, 49], "11": [41, 42, 43], "12": [42, 43], "13": [], "14": [33], "15": [], "25": [40, 46, 47, 48, 49], "26": [40, 41, 47, 48, 49], "27": [40, 41, 47, 48, 49], "28": [40, 41, 42, 43, 47, 48, 49], "29": [30, 31, 40, 41, 42, 43, 49], "30": [], "31": [], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [48], "38": [40, 49], "39": [13, 41, 42, 43], "40": [], "41": [], "42": [], "43": [], "44": [], "46": [], "47": [], "48": [], "49": [], "50": []}, "speed": {"0": [5], "5": [], "6": [5], "7": [5], "8": [5], "9": [5], "10": [46, 47], "11": [46, 47], "12": [30, 46, 47], "13": [30, 46, 47], "14": [30, 31, 46, 47], "15": [], "25": [46, 47], "26": [46, 47], "27": [46, 47], "28": [46, 47], "29": [30, 31, 46, 47], "30": [], "31": [], "32": [30, 31], "33": [30, 31, 46, 47], "34": [15, 30, 31, 46, 47], "35": [46], "36": [46, 47], "37": [46, 47], "38": [46, 47], "39": [30, 46, 47], "40": [46, 47], "41": [46, 47], "42": [46, 47], "43": [46, 47], "44": [30, 31, 46, 47], "46": [], "47": [], "48": [46, 47], "49": [46, 47], "50": [30, 31, 46, 47]}, "cost": {"0": [32, 33, 34, 44], "5": [33, 34, 44], "6": [34], "7": [34], "8": [], "9": [], "10": [40, 41, 42, 49], "11": [41, 42, 43], "12": [42, 43], "13": [], "14": [33], "15": [13, 32, 33, 36, 40, 41, 42, 43, 44, 47, 48, 49], "25": [35, 36, 40, 46, 47, 48, 49], "26": [36, 40, 41, 47, 48, 49], "27": [36, 40, 41, 47, 48, 49], "28": [36, 40, 41, 42, 43, 47, 48, 49], "29": [13, 40, 41, 42, 43, 49], "30": [41, 42, 43], "31": [13], "32": [], "33": [], "34": [], "35": [], "36": [], "37": [48], "38": [40, 49], "39": [13, 41, 42, 43], "40": [], "41": [], "42": [], "43": [], "44": [], "45": [46], "46": [], "47": [], "48": [], "49": [], "50": [13]}}, {"log": [[15, 6, 5], [6, 15, 7], [8, 6, 7], [8, 9, 5], [6, 8, 5], [8, 34, 9], [34, 8, 7], [7, 31, 32], [15, 31, 7], [50, 44, 32], [44, 50, 13], [34, 44, 13], [33, 7, 32], [33, 34, 7], [44, 33, 32], [33, 44, 34], [43, 50, 32], [31, 43, 32], [48, 35, 36], [30, 31, 15], [41, 43, 31], [30, 41, 31], [47, 30, 15], [30, 47, 48], [46, 47, 15], [47, 46, 35], [48, 47, 35], [43, 42, 50], [41, 42, 43], [50, 42, 13], [49, 30, 48], [49, 41, 30], [40, 42, 41], [49, 40, 41], [13, 40, 36], [42, 40, 13], [40, 48, 36], [40, 49, 48]], "linear": [[15, 31, 9], [48, 35, 36], [31, 32, 9], [32, 34, 9], [47, 15, 46], [35, 47, 46], [48, 47, 35], [8, 15, 9], [8, 7, 15], [49, 43, 31], [30, 47, 48], [49, 30, 48], [30, 49, 31], [15, 30, 31], [47, 30, 15], [8, 6, 7], [15, 6, 5], [7, 6, 15], [33, 32, 31], [43, 33, 31], [32, 33, 34], [33, 43, 34], [44, 13, 34], [43, 44, 34], [40, 49, 48], [40, 48, 36], [13, 40, 36], [41, 43, 49], [40, 41, 49], [44, 50, 13], [50, 40, 13], [41, 42, 43], [42, 44, 43], [42, 50, 44], [42, 41, 40], [50, 42, 40]]}], $=id=>document.getElementById(id), c=$('plot'),tip=$('tip'), tiers=['low','medium','high','xhigh','max'];
+let mode='space',yaw=.24,pitch=.19,zoom=1,sel=null,points=[],boxes=[],drag=null;
+const name=r=>r.model.slice(4).replace(/-(?=\d)/g,'.').replace(/-([a-z])/,(_,a)=>' '+a.toUpperCase())+' · '+r.tier;
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n), info=r=>`智能 ${fmt(r.index)}　速度 ${fmt(r.speed,1)}　$${fmt(r.cost,4)}`;
+const persistent=D.find(r=>r.tier==='persistent');
+let includeP=false;
+const cohort=()=>D.filter(r=>includeP||r!==persistent);
+const maximum=()=>Math.max(...cohort().map(r=>r.cost??0));
+const ceiling=()=>2*Math.ceil(maximum()/2);
+const valid=()=>cohort().filter(r=>r.id in V[mode]),front=r=>V[mode][r.id]?.length===0,shown=()=>valid().filter(r=>!$('only').checked||front(r));
+let labelsOn=false,focusModel=null;
+const palette={'gpt-5-6-luna':'#225bcb','gpt-6-luna':'#008267','gpt-6-1-sol':'#bc4016','gpt-5-6-terra':'#8551bc','gpt-5-6-sol':'#a27000','gpt-6-astra':'#00819d','gpt-6-1-terra':'#b52c79','gpt-6-2-astra':'#465169','gpt-6-2-sol':'#597a11','gpt-6-3-astra':'#be2338'};
+const ink=r=>palette[r.model],dim=r=>focusModel!==null&&focusModel!==r.model;
+const models=Object.keys(palette).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+const titleFor=m=>name(D.find(r=>r.model===m)).split(' · ')[0];
+for(const m of models){
+ const button=document.createElement('button');button.dataset.model=m;button.textContent=titleFor(m);
+ button.style.setProperty('--ink',palette[m]);button.title='聚焦 '+button.textContent+'，再点恢复';
+ button.onclick=()=>{focusModel=focusModel===m?null:m;if(sel&&dim(sel))sel=null;update(true)};
+ $('legend').append(button);
+}
+$('persistent').onclick=()=>{
+ includeP=!includeP;
+ $('persistent').setAttribute('aria-pressed',String(includeP));
+ if(includeP)$('only').checked=false;
+ $('persistent').textContent='Persistent：'+(includeP?'开':'关');
+ const scroll=$('list').scrollTop;
+ update();$('list').scrollTop=scroll;
+};
+$('toggle').onclick=()=>{labelsOn=!labelsOn;$('toggle').textContent=labelsOn?'隐藏点标签':'显示点标签';$('toggle').setAttribute('aria-pressed',String(labelsOn));$('tags').disabled=!labelsOn;draw()};
+function readout(r){
+ $('readout').textContent=r?`${projected(r)?'速度未知':front(r)?'实心前沿':'空心被支配'}　${name(r)}　${info(r)}`:'点击图例突出一个模型，再点恢复。悬停看指标，点击锁定。';
+}
+const symbols={low:'●',medium:'■',high:'▲',xhigh:'✚',max:'◆',persistent:'★'};
+function marker(ctx,tier,color,solid){
+ ctx.beginPath();ctx.lineJoin='round';
+ const shape={medium:[[-5,-5],[5,-5],[5,5],[-5,5]],high:[[0,-7],[6,5],[-6,5]],
+ xhigh:[[-2,-6],[2,-6],[2,-2],[6,-2],[6,2],[2,2],[2,6],[-2,6],[-2,2],[-6,2],[-6,-2],[-2,-2]],max:[[0,-7],[7,0],[0,7],[-7,0]]};
+ if(tier==='low')ctx.arc(0,0,5.6,0,Math.PI*2);
+ else if(tier==='persistent'){
+  for(let i=0;i<10;i++){let a=i*Math.PI/5,s=i%2?3.5:8;ctx.lineTo(s*Math.sin(a),-s*Math.cos(a))}
+ }else for(const [x,y] of shape[tier])ctx.lineTo(x,y);
+ ctx.closePath();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle=solid?color:'white';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=solid?1:1.8;ctx.stroke();
+}
+let fadeDominated=true;
+$('fade').onclick=()=>{
+ fadeDominated=!fadeDominated;
+ $('fade').setAttribute('aria-pressed',String(fadeDominated));
+ $('fade').textContent='淡化被支配点：'+(fadeDominated?'开':'关');
+ draw();
+};
+let plane=null;
+for(const [id,label,on] of [['mesh','Pareto 面',false],['curve','Pareto 线',true]]){
+ const btn=$(id);btn.checked=on;
+ btn.onclick=()=>{btn.checked=!btn.checked;btn.textContent=label+(btn.checked?'：开':'：关');btn.setAttribute('aria-pressed',String(btn.checked));draw()};
+}
+const projected=r=>r===persistent&&mode==='space';
+const showProjection=()=>includeP&&mode==='space'&&plane!=='speed';
+function setPlane(value){
+ plane=value;
+ for(const b of document.querySelectorAll('[data-plane]')){
+  b.hidden=mode!=='space';b.setAttribute('aria-pressed',String(value===b.dataset.plane));
+ }
+ $('mesh').hidden=mode!=='space'||!!plane;$('curve').hidden=mode==='space';
+ $('scale').disabled=$('persistent').disabled=mode==='speed'||plane==='speed';
+}
+for(const b of document.querySelectorAll('[data-plane]'))b.onclick=()=>{
+ setPlane(b.dataset.plane);yaw=plane==='cost'?0:Math.PI/2;pitch=0;zoom=1;update(true);
+};
+function draw(exporting=false){
+ const w=c.clientWidth,h=c.clientHeight,d=exporting?Math.max(2,1800/w):devicePixelRatio,can=exporting?document.createElement('canvas'):c;
+ can.width=w*d;can.height=h*d;const g=can.getContext('2d');g.scale(d,d);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ const axisMode=plane||mode,space=axisMode==='space',log=$('scale').value==='log',cap=ceiling(),cost=x=>log?Math.log10(x/.005)/Math.log10(cap/.005):x/cap,speed=x=>(x-30)/130,score=x=>(x-5)/65;
+ const X=[40,60,80,100,120,140,160],Y=log?[.005,.01,.05,.2,1,cap===8?3:5,cap]:Array.from({length:cap===8?5:6},(_,i)=>i*(cap===8?2:4)),Z=[10,20,30,40,50,60,70];
+ const C=Math.cos(yaw),S=Math.sin(yaw),P=Math.sin(pitch),Q=Math.cos(pitch);
+ const span=Math.abs(C)+Math.abs(S),sx=(w-100)/span*zoom,sy=(h-127)/(Q+span*P)*zoom;
+ function project(x,y,z){if(!space)return [46+x*(w-84),h-61-z*(h-137),0];x-=.5;y-=.5;z-=.5;let depth=y*C-x*S;return [w/2+sx*(x*C+y*S),h/2+9-sy*(z*Q+depth*P),depth*Q-z*P]}
+ const pos=r=>r===persistent&&space?project(cost(r.cost),0,score(r.index)):project(axisMode==='speed'?speed(r.speed):cost(r.cost),space?speed(r.speed):0,score(r.index));
+ function path(a,col='#dce5e6',width=1,fill=false){g.beginPath();a.forEach(p=>g.lineTo(p[0],p[1]));g.strokeStyle=g.fillStyle=col;g.lineWidth=width;fill?g.fill():g.stroke()}
+ function text(t,x,y,col='#52647a',align='center',font='12px sans-serif'){g.fillStyle=col;g.font=font;g.textAlign=align;g.fillText(t,x,y,w-12)}
+ const title=plane?(plane==='speed'?'三目标 · 右视 · 速度':'三目标 · 正视 · 成本'):document.querySelector('.active').textContent;
+ text(`GPT  /  ${title}   ·   AA 2026-12-12   v13`,6,19,'#172e39','left','bold 14px sans-serif');
+ text(`实心前沿 ${valid().filter(front).length}   ${$('only').checked?'':'空心被支配 '+valid().filter(r=>!front(r)).length}   ${axisMode==='speed'?'':(log?'对数':'线性')+' ≤ $'+cap+(includeP?' · 含 Persistent 成本':' · 不含 Persistent')} ${space&&$('mesh').checked?'· 插值仅示意':''}`,6,41,'#006960','left');
+ if(space){
+  // 刻度和轴名使用同一投影；随相机选择靠近观察者的底边。
+  let a=S>0?1:0,b=C>0?0:1;
+  for(let i of X)path([project(0,speed(i),0),project(1,speed(i),0)]);
+  for(let i of Y)path([project(cost(i),0,0),project(cost(i),1,0)]);
+  for(let i of Z)path([project(a,1-b,score(i)),project(1-a,1-b,score(i)),project(1-a,b,score(i))]);
+  function axis(fn,ticks,map,label){let start=fn(0),end=fn(1),dx=end[0]-start[0],dy=end[1]-start[1],len=Math.hypot(dx,dy);if(len<28)return;
+   path([start,end],'#84989d',1.3);let mid=fn(.5),sign=(mid[0]-w/2)*(-dy)+(mid[1]-h/2-10)*dx>0?1:-1,nx=-sign*dy/len,ny=sign*dx/len,last=-100;
+   for(let v of ticks){let t=map(v);if(t*len-last<32||(v!==ticks.at(-1)&&len*(1-t)<32))continue;last=t*len;let [x,y]=fn(t);text(v,x+nx*15,y+ny*15+4)}
+   g.save();g.translate(mid[0]+nx*35,mid[1]+ny*35);let ang=Math.atan2(dy,dx);g.rotate(dx<0?ang+Math.PI:ang);text(label,0,4,'#172e39');g.restore()}
+  axis(t=>project(t,b,0),Y,cost,'X 成本 $/任务 · 低优');axis(t=>project(a,t,0),X,speed,'Y 速度 tokens/s · 高优');axis(t=>project(C>0?0:1,S>0?0:1,t),Z,score,'Z 智能 · 高优');
+  if($('mesh').checked)for(let f of F[$('scale').value]){let p=f.map(i=>pos(D[i]));path(p,'#00978218',1,true);path([...p,p[0]],'#00696033')}
+ }else{
+  for(let i of Z){let p=project(0,0,score(i));path([p,project(1,0,score(i))]);text(i,30,p[1]+4)}
+  let last=-100;for(let v of axisMode==='cost'?Y:X){let x=axisMode==='cost'?cost(v):speed(v),p=project(x,0,0);if(p[0]-last<36||(x<1&&(1-x)*(w-84)<36))continue;last=p[0];path([p,project(x,0,1)]);text(v,p[0],h-40)}
+  text('智能 ↑',26,63);text(axisMode==='cost'?'← 成本 $/任务 · 越低越好':'速度 tokens/s · 越高越好 →',w/2,h-12);
+  if(!plane&&$('curve').checked){g.setLineDash([5,4]);path(valid().filter(front).sort((a,b)=>a[mode]-b[mode]).map(pos),'#006960',2);g.setLineDash([])}
+ }
+ const data=shown();if($('lines').checked)for(let r of data){let i=tiers.indexOf(r.tier),q=data.find(q=>q.model===r.model&&q.tier===tiers[i+1]);if(i>=0&&q)path([pos(r),pos(q)],ink(r)+(dim(r)?'12':focusModel===r.model||sel===r||sel===q?'bb':fadeDominated&&(!front(r)||!front(q))?'29':'72'),focusModel===r.model?2.8:1.7)}
+ const list=data.map(r=>({r,p:pos(r)})).sort((a,b)=>(a.r===sel)-(b.r===sel)||front(a.r)-front(b.r)||b.p[2]-a.p[2]);if(!exporting)points=list;
+ if(showProjection()){
+  const start=pos(persistent);
+  if(space){g.setLineDash([5,5]);path([start,project(cost(persistent.cost),1,score(persistent.index))],ink(persistent)+'99',1.6);g.setLineDash([])}
+  list.push({r:persistent,p:start});
+ }
+ for(let {r,p:[x,y]} of list){let f=front(r);g.save();g.translate(x,y);if(r===sel){g.strokeStyle='#ad5100';g.lineWidth=3;g.beginPath();g.arc(0,0,11,0,7);g.stroke()}
+ if(projected(r)){
+  g.globalAlpha=dim(r)?.3:1;g.scale(1.25,1.25);marker(g,r.tier,ink(r),false);g.restore();continue;
+ }
+ g.globalAlpha=dim(r)?.12:fadeDominated&&!f&&sel!==r&&focusModel!==r.model?.25:1;marker(g,r.tier,ink(r),f);g.restore()}
+ if(!exporting)boxes=[];
+ if(mode==='space'){
+  const kind=$('tags').value, labels=[],font='500 10px sans-serif';
+  const targets=list.filter(({r,p:[x,y]})=>labelsOn&&!projected(r)&&!dim(r)&&x>=0&&x<w&&y>=0&&y<h&&
+    (r===sel||kind==='every'||(kind==='all'&&front(r))||(kind==='family'&&(sel?.model||focusModel)===r.model)))
+    .sort((a,b)=>a.p[0]-b.p[0]||a.r.id-b.r.id);
+  // 投影左右分组，同侧按高度保序；点击前沿时不因绘制层级变化重排。
+  const split=targets.length>16?Math.ceil(targets.length/2):targets.filter(o=>o.p[0]<w/2).length;
+  const top=plane?82:62,bottom=h-(plane?70:15),gap=Math.min(18,(bottom-top)/Math.max(1,split-1,targets.length-split-1));
+  for(const right of [false,true]){
+   const side=(right?targets.slice(split):targets.slice(0,split)).sort((a,b)=>a.p[1]-b.p[1]||a.r.id-b.r.id);
+   let prev=top-gap;
+   for(let i=0;i<side.length;i++){
+    const {r,p:[x,y]}=side[i],t=name(r);g.font=font;
+    const width=Math.ceil(g.measureText(t).width)+10;
+    let cy=Math.min(bottom-gap*(side.length-1-i),Math.max(prev+gap,y));prev=cy;
+    const near=list.filter(o=>Math.abs(o.p[1]-cy)<20).map(o=>o.p[0]);
+    const edge=right?Math.max(x,...near):Math.min(x,...near);
+    let left=right?Math.min(w-width-4,edge+13):Math.max(4,edge-width-13);
+    labels.push({r,x,y,left,cy,width,t,end:right?left:left+width});
+   }
+  }
+  for(const {r,x,y,end,cy} of labels){
+   const active=r===sel;
+   path([[x,y],[end,cy]],ink(r)+(active?'ff':sel?'44':'70'),active?2.5:1);
+  }
+  for(const {r,left,cy,width,t} of labels){
+   const active=r===sel,same=sel?.model===r.model;
+   g.fillStyle=active?'#182f42':ink(r)+(same?'28':'10');g.beginPath();g.roundRect(left,cy-7,width,14,3);g.fill();
+   g.fillStyle=ink(r);g.fillRect(left+1,cy-5,2,10);text(t,left+5,cy+3,active?'white':'#172e39','left',font);
+  }
+  if(showProjection()){
+   const [x,y]=pos(persistent),left=Math.max(2,Math.min(w-150,x-145)),cy=Math.max(58,Math.min(h-18,y-19));
+   g.fillStyle='#ffffffef';g.fillRect(left,cy-9,145,18);text('★ Persistent · 速度未知',left+4,cy+4,ink(persistent),'left','bold 11px sans-serif');
+   labels.push({r:persistent,left,width:145,cy});
+  }
+  if(!exporting)boxes=labels;
+  if(sel){let [x,y]=pos(sel);g.beginPath();g.arc(x,y,10,0,7);g.lineWidth=3;g.strokeStyle='#ad5100';g.stroke()}
+ }else if(sel&&labelsOn){let [x,y]=pos(sel);g.font='bold 12px sans-serif';let t=name(sel),l=g.measureText(t).width+12;x=Math.max(3,Math.min(w-l-3,x-l/2));y=y<85?y+17:y-40;g.fillStyle='#fff2dd';g.fillRect(x,y,l,22);text(t,x+6,y+15,'#924000','left','bold 12px sans-serif')}
+ if(exporting){
+  const keys=[];
+  if($('modelKey').checked)for(const m of models)keys.push({m,label:titleFor(m)});
+  if($('tierKey').checked)for(const tier of Object.keys(symbols))keys.push({tier,label:tier[0].toUpperCase()+tier.slice(1)});
+  if(!keys.length)return can;
+  const cols=Math.min(8,Math.max(1,Math.floor(w/110))),step=Math.min(w/cols,134);
+  const result=document.createElement('canvas');result.width=can.width;result.height=can.height+Math.ceil((Math.ceil(keys.length/cols)*25+14)*d);
+  const ctx=result.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,result.width,result.height);ctx.drawImage(can,0,0);ctx.scale(d,d);ctx.font='12px sans-serif';
+  keys.forEach(({m,tier,label},i)=>{
+   const row=Math.floor(i/cols),n=Math.min(cols,keys.length-row*cols);
+   ctx.save();ctx.translate((w-n*step)/2+(i%cols+.5)*step-(ctx.measureText(label).width+16)/2,h+17+row*25);
+   if(m){ctx.fillStyle=palette[m];ctx.fillRect(-10,-1.5,20,3)}else marker(ctx,tier,'#444',true);
+   ctx.fillStyle='#172e39';ctx.fillText(label,15,4);ctx.restore();
+  });
+  return result;
+ }
+ return can}
+function update(keepRows=false){tip.hidden=true;$('tagctl').hidden=$('toggle').hidden=mode!=='space';let a=valid(),f=a.filter(front),s=shown();
+ $('persistent').disabled=mode==='speed';
+ const note=includeP?(mode==='space'?'★ 为成本–智能投影，虚线表示速度未知，不参与三目标判定。':$('only').checked?'Persistent 不在前沿，仅计入成本范围。':'已纳入 6.3 Astra · Persistent。'):'已排除 6.3 Astra · Persistent。';
+ $('rangeNote').textContent=plane==='speed'?'右视 · 速度 · 横轴速度，纵轴智能。实心标记仍表示三目标前沿。':mode==='speed'?'Persistent 缺少速度，不参与速度比较。':`最高成本 $${fmt(maximum())}/任务 · 轴上限 $${ceiling()}　${note}`;
+ if(showProjection())s.push(persistent);if(!s.includes(sel))sel=null;
+ document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('active',b.dataset.m===mode));$('scale').disabled=mode==='speed';$('topview').disabled=mode!=='space';setPlane(plane);
+ $('stats').textContent=`${a.length} 个可比档位中，${f.length} 个位于前沿`;
+ $('miss').textContent=`筛选后 ${cohort().length} 个档位 · 缺数据 ${cohort().length-a.length} 个（展开查看缺失指标）`;
+ $('missing').replaceChildren(...cohort().filter(r=>!a.includes(r)).map(r=>{let p=document.createElement('div');p.textContent=name(r)+'：缺 '+['智能','速度','成本'].filter((_,i)=>r[['index','speed','cost'][i]]==null).join('、');return p}));
+ $('hint').textContent=plane?'正交投影保留三目标前沿。拖动返回自由旋转；上方二维页签按两项指标重新计算前沿。':(mode==='space'?'拖动旋转 · 滚轮缩放 · ':'')+'点击标记、标签或表格行查看支配关系，位置保持不变。';
+ $('detail').textContent=projected(sel)?name(sel)+' ｜ '+info(sel)+' ｜ 速度未知，星标仅为投影。':sel?name(sel)+' ｜ '+info(sel)+' ｜ '+(front(sel)?'前沿点：没有其他档位支配它。':'支配它的前沿档位：'+V[mode][sel.id].map(i=>name(D[i])).join('、')):'前沿档位之间各有取舍。选中空心标记，可查看哪些前沿档位在当前指标上全面不差，且至少一项更优。';
+ if(focusModel&&!s.some(r=>r.model===focusModel))focusModel=null;
+ for(const b of $('legend').children){b.disabled=!s.some(r=>r.model===b.dataset.model);b.setAttribute('aria-pressed',String(focusModel===b.dataset.model))}
+ readout(sel);
+ if(keepRows===true&&$('rows').rows.length===s.length){for(let row of $('rows').rows){row.classList.toggle('chosen',row.record===sel);row.classList.toggle('muted',dim(row.record))}draw();return}
+ $('rows').replaceChildren(...s.sort((a,b)=>b.index-a.index).map(r=>{let tr=document.createElement('tr');tr.record=r;tr.style.setProperty('--ink',ink(r));tr.tabIndex=0;tr.className=(dim(r)?'muted ':'')+(front(r)?'front ':'')+(sel===r?'chosen':'');for(let v of [symbols[r.tier]+' '+name(r),fmt(r.index),fmt(r.speed,1),fmt(r.cost,4)])tr.insertCell().textContent=v;tr.onclick=()=>pick(r);tr.onkeydown=e=>{if(e.key==='Enter')pick(r)};return tr}));draw()}
+function pick(r){if(r&&dim(r))focusModel=null;sel=r===sel?null:r;update(true)}
+function reset(){setPlane(null);yaw=.24;pitch=.19;zoom=1;sel=null;focusModel=null;update()}
+for(let b of document.querySelectorAll('[data-m]'))b.onclick=()=>{mode=b.dataset.m;reset()};for(let el of document.querySelectorAll('.tools input,.tools select'))el.onchange=update;
+$('reset').onclick=reset;$('topview').onclick=()=>{setPlane(null);pitch=Math.PI/2;yaw=0;zoom=1;update(true)};$('save').onclick=()=>{let a=document.createElement('a');a.download=`GPT-${mode}${plane?'-'+plane:''}-v13.png`;a.href=draw(true).toDataURL();a.click()};
+function hit(e){let b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(showProjection()&&points.some(o=>projected(o.r)&&Math.hypot(o.p[0]-x,o.p[1]-y)<11))return persistent;const box=boxes.find(o=>x>=o.left&&x<=o.left+o.width&&Math.abs(y-o.cy)<=7);if(box)return box.r;return points.map(({r,p})=>[r,Math.hypot(p[0]-x,p[1]-y)]).reverse().sort((a,b)=>a[1]-b[1]).find(a=>a[1]<12)?.[0]}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);readout(sel);drag=[e.clientX,e.clientY,yaw,pitch,false];tip.hidden=true};
+c.onpointermove=e=>{if(drag){let [x,y,a,b]=drag;if(Math.hypot(x-e.clientX,y-e.clientY)>4)drag[4]=true;if(mode==='space'&&drag[4]){yaw=a+(e.clientX-x)/145;pitch=Math.max(.12,Math.min(Math.PI/2,b+(e.clientY-y)/160));if(plane){setPlane(null);update(true)}else draw()}return}
+ let r=hit(e);if(mode==='space'){c.style.cursor=r?'pointer':'grab';readout(r||sel);return}tip.hidden=!r;if(r){tip.textContent=name(r)+'  '+(front(r)?'实心前沿':'空心被支配')+'\n'+info(r);tip.style.left=Math.max(0,Math.min(e.offsetX+12,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,e.offsetY-66)+'px'}};
+c.onpointerleave=()=>{tip.hidden=true;readout(sel)};c.onpointercancel=()=>drag=null;c.onpointerup=e=>{if(drag&&!drag[4])pick(hit(e)||null);drag=null};c.onwheel=e=>{if(mode==='space'&&!plane){e.preventDefault();zoom=Math.max(.6,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));tip.hidden=true;draw()}};
+update();new ResizeObserver(()=>draw()).observe(c);
+</script></html>
