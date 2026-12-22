@@ -1,0 +1,515 @@
+{
+ "generated_at": "2026-12-12T00:00:00+08:00",
+ "records": [
+  {
+   "model": "gpt-5-6-luna",
+   "tier": "max",
+   "index": 23.7902433286348,
+   "speed": 101.734122317166,
+   "cost": 0.3440029187415267,
+   "id": 0,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-5-6-luna",
+   "tier": "xhigh",
+   "index": null,
+   "speed": 108.007906306477,
+   "cost": null,
+   "id": 1,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-luna",
+   "tier": "high",
+   "index": null,
+   "speed": 99.2957756802344,
+   "cost": null,
+   "id": 2,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-luna",
+   "tier": "medium",
+   "index": null,
+   "speed": 97.0005665906354,
+   "cost": null,
+   "id": 3,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-luna",
+   "tier": "low",
+   "index": null,
+   "speed": 98.0353555730826,
+   "cost": null,
+   "id": 4,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-6-luna",
+   "tier": "max",
+   "index": 27.8552004938153,
+   "speed": 148.72962629854,
+   "cost": 0.20377026395429326,
+   "id": 5,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-luna",
+   "tier": "xhigh",
+   "index": 23.4508728089378,
+   "speed": 142.379090278484,
+   "cost": 0.13504468508470946,
+   "id": 6,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-luna",
+   "tier": "high",
+   "index": 21.4795221369633,
+   "speed": 133.42952534295,
+   "cost": 0.08449759856565832,
+   "id": 7,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-luna",
+   "tier": "medium",
+   "index": 18.4542156192416,
+   "speed": 132.076730389913,
+   "cost": 0.04587822293141405,
+   "id": 8,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-luna",
+   "tier": "low",
+   "index": 9.66610812336462,
+   "speed": 117.313780484168,
+   "cost": 0.005570110588520392,
+   "id": 9,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-sol",
+   "tier": "max",
+   "index": 54.6592388643199,
+   "speed": 42.094769787062,
+   "cost": 1.458138214822144,
+   "id": 10,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-sol",
+   "tier": "xhigh",
+   "index": 52.407714202786,
+   "speed": 40.9966267981672,
+   "cost": 0.8517274043686609,
+   "id": 11,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-sol",
+   "tier": "high",
+   "index": 50.2786181431485,
+   "speed": 43.8952530212197,
+   "cost": 0.6408015452555449,
+   "id": 12,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-sol",
+   "tier": "medium",
+   "index": 46.3468797067114,
+   "speed": 41.5333437647095,
+   "cost": 0.380058297330621,
+   "id": 13,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-sol",
+   "tier": "low",
+   "index": 34.8029244314559,
+   "speed": 44.9813094582001,
+   "cost": 0.17311726456810117,
+   "id": 14,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-5-6-terra",
+   "tier": "max",
+   "index": 32.242346264636,
+   "speed": 94.0979594042801,
+   "cost": 3.8675021122192863,
+   "id": 15,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-5-6-terra",
+   "tier": "xhigh",
+   "index": null,
+   "speed": 89.3040888103794,
+   "cost": null,
+   "id": 16,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-terra",
+   "tier": "high",
+   "index": null,
+   "speed": 88.3237630407837,
+   "cost": null,
+   "id": 17,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-terra",
+   "tier": "medium",
+   "index": null,
+   "speed": 90.7165650162698,
+   "cost": null,
+   "id": 18,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-terra",
+   "tier": "low",
+   "index": null,
+   "speed": 88.7844771059388,
+   "cost": null,
+   "id": 19,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "tier": "max",
+   "index": null,
+   "speed": 109.608008108991,
+   "cost": null,
+   "id": 20,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "tier": "xhigh",
+   "index": null,
+   "speed": 108.543771026991,
+   "cost": null,
+   "id": 21,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "tier": "high",
+   "index": null,
+   "speed": 105.615160484133,
+   "cost": null,
+   "id": 22,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "tier": "medium",
+   "index": null,
+   "speed": 105.096051432324,
+   "cost": null,
+   "id": 23,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "tier": "low",
+   "index": null,
+   "speed": 99.1487539237229,
+   "cost": null,
+   "id": 24,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": null
+  },
+  {
+   "model": "gpt-6-astra",
+   "tier": "max",
+   "index": 56.8538559596797,
+   "speed": 45.6601527892172,
+   "cost": 7.0941968466716965,
+   "id": 25,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-astra",
+   "tier": "xhigh",
+   "index": 55.3562519074731,
+   "speed": 42.9301759490404,
+   "cost": 3.9127718562014864,
+   "id": 26,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-astra",
+   "tier": "high",
+   "index": 54.900343373011,
+   "speed": 47.0494905523829,
+   "cost": 3.4493193675757365,
+   "id": 27,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-astra",
+   "tier": "medium",
+   "index": 51.7063545379264,
+   "speed": 48.7776921047568,
+   "cost": 2.995046571854212,
+   "id": 28,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-astra",
+   "tier": "low",
+   "index": 43.4864974743676,
+   "speed": 47.6348234100649,
+   "cost": 1.535823112733084,
+   "id": 29,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "tier": "max",
+   "index": 51.3907865344692,
+   "speed": 61.8050311494748,
+   "cost": 0.961108031081634,
+   "id": 30,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "tier": "xhigh",
+   "index": 45.250051789066,
+   "speed": 61.9235364774535,
+   "cost": 0.40068900166662513,
+   "id": 31,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "tier": "high",
+   "index": 42.5354609722664,
+   "speed": 61.4570733348753,
+   "cost": 0.2592796466169722,
+   "id": 32,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "tier": "medium",
+   "index": 38.1147026172924,
+   "speed": 59.1582226782471,
+   "cost": 0.16880458238389412,
+   "id": 33,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "tier": "low",
+   "index": 29.4169280792131,
+   "speed": 58.068366591941,
+   "cost": 0.07133756205169729,
+   "id": 34,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "tier": "max",
+   "index": 62.189304109902,
+   "speed": 38.2957873782743,
+   "cost": 3.9979061566801852,
+   "id": 35,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "tier": "xhigh",
+   "index": 61.762252739159,
+   "speed": 37.7408177775719,
+   "cost": 2.5211433764120375,
+   "id": 36,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "tier": "high",
+   "index": 60.2902482358449,
+   "speed": 36.059379867693,
+   "cost": 2.073874957362806,
+   "id": 37,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "tier": "medium",
+   "index": 57.0491302643707,
+   "speed": 37.8271731224191,
+   "cost": 1.6176877362867854,
+   "id": 38,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "tier": "low",
+   "index": 45.6504174923967,
+   "speed": 36.9221207361599,
+   "cost": 0.661705400010306,
+   "id": 39,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "tier": "max",
+   "index": 57.2576209885477,
+   "speed": 55.1940792546622,
+   "cost": 1.014379970300768,
+   "id": 40,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "tier": "xhigh",
+   "index": 55.6340966236337,
+   "speed": 56.1990052615427,
+   "cost": 0.6479676730055945,
+   "id": 41,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "tier": "high",
+   "index": 54.8393607736891,
+   "speed": 54.3213784788258,
+   "cost": 0.563644652221075,
+   "id": 42,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "tier": "medium",
+   "index": 52.4252053351351,
+   "speed": 56.9858197040659,
+   "cost": 0.40605590960076604,
+   "id": 43,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "tier": "low",
+   "index": 40.552508943285,
+   "speed": 56.5872645769885,
+   "cost": 0.18358471526572703,
+   "id": 44,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "persistent",
+   "index": 62.9643205480681,
+   "speed": null,
+   "cost": 18.533979625345363,
+   "id": 45,
+   "speed_as_of": null,
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "max",
+   "index": 64.0301395661311,
+   "speed": 59.7007278754,
+   "cost": 6.130935592778814,
+   "id": 46,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "xhigh",
+   "index": 62.1655488842943,
+   "speed": 60.3922970610233,
+   "cost": 2.737131988448035,
+   "id": 47,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "high",
+   "index": 61.0519718589323,
+   "speed": 56.893646918988,
+   "cost": 1.9509681150025477,
+   "id": 48,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "medium",
+   "index": 57.2415063948594,
+   "speed": 58.9470405572239,
+   "cost": 1.0135746106825076,
+   "id": 49,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  },
+  {
+   "model": "gpt-6-3-astra",
+   "tier": "low",
+   "index": 43.2449427404596,
+   "speed": 53.4919896669091,
+   "cost": 0.3853994194389304,
+   "id": 50,
+   "speed_as_of": "2026-12-12",
+   "index_cost_as_of": "2026-12-12"
+  }
+ ]
+}

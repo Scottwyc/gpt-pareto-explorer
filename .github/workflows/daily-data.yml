@@ -1,0 +1,40 @@
+name: Daily AA data refresh
+
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 每天 06:00（北京时间）
+  workflow_dispatch:        # 支持手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # build_data.py 校验失败会以非零码退出 ⇒ 本步骤失败 ⇒ 不会执行提交，
+      # 仓库保留上一份好数据（混合合并策略：speed 每日更新，index/cost 抓不到则冻结旧值）。
+      - name: Build data.js from Artificial Analysis
+        run: python3 tools/build_data.py
+
+      - name: Commit and push if data.js changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data.js; then
+            echo "data.js unchanged — nothing to commit"
+          else
+            git add data.js
+            git commit -m "chore: daily AA data refresh ($(date -u +%F))"
+            git push
+          fi
