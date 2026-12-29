@@ -345,7 +345,7 @@ const famTitleText = () => activeFamList().map(f => FAM_NAME[f]).join(' · ');
 const famSlug = () => activeFamList().join('-');
 let agyOnly = false;        // true => for gemini/claude, keep only agy_exposed === true
 let includeP = false;
-const hiddenModels = new Set();
+const hiddenModels = new Set(['claude-fable-5-2']);   // 默认隐藏高成本离群的 Fable 5.2，可随时点击「＋ 恢复」
 
 let mode = 'space', yaw = -0.577, pitch = 0.165, zoom = 1, sel = null;
 let points = [], boxes = [], drag = null;
