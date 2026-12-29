@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPT · Gemini · Claude 综合 Pareto 前沿探索 v2</title>
+<title>GPT · Gemini · Claude 综合 Pareto 前沿探索 v3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:none;padding:1.6vw 2vw;color:#172e39;background:#f3f6f5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -50,11 +50,13 @@ h3{margin:12px 0 6px}
 #familyBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0 8px;border-bottom:1px solid #e4eceb;margin-bottom:4px;font-size:13px}
 #familyBar .label{color:#52647a;font-weight:600;margin-right:2px;white-space:nowrap}
 #familyBar button{padding:5px 11px;border-radius:18px;font-size:12.5px;white-space:nowrap}
-#familyBar button[data-fam].active{background:#183e4b;color:white;border-color:#183e4b}
-#familyBar button[data-fam="gpt"].active{background:#0284c7;border-color:#0284c7;color:white}
-#familyBar button[data-fam="gemini"].active{background:#7e22ce;border-color:#7e22ce;color:white}
-#familyBar button[data-fam="claude"].active{background:#dc2626;border-color:#dc2626;color:white}
-#familyBar button[data-fam="agy"].active{background:#9333ea;border-color:#9333ea;color:white}
+#familyBar button[data-fam]{padding-left:10px;padding-right:10px;font-weight:600;border-color:#c8d6d4;color:#475569;background:white}
+#familyBar button[data-fam]:before{content:"○ ";font-size:11px;opacity:.7}
+#familyBar button[data-fam][aria-pressed="true"]:before{content:"✓ ";opacity:1}
+#familyBar button[data-fam="gpt"][aria-pressed="true"]{background:#0284c7;border-color:#0284c7;color:white}
+#familyBar button[data-fam="gemini"][aria-pressed="true"]{background:#7e22ce;border-color:#7e22ce;color:white}
+#familyBar button[data-fam="claude"][aria-pressed="true"]{background:#dc2626;border-color:#dc2626;color:white}
+#familyBar #famAll:disabled{opacity:.42;cursor:default}
 #familyBar .sep{width:1px;height:20px;background:#d5e1df;margin:0 4px}
 #familyBar button.opt[aria-pressed=true]{background:#e6f4f0;color:#005549;border-color:#7aafa7;font-weight:600}
 #legend{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0;font-size:12px}
@@ -148,7 +150,7 @@ body:has(#viewer.expanded){overflow:hidden}
 <body>
 <header>
   <div>
-    <small>ARTIFICIAL ANALYSIS　/　<span id="asofDate">2026-12-30</span>　<b>综合版 v2 · 纯实时 AA</b></small>
+    <small>ARTIFICIAL ANALYSIS　/　<span id="asofDate">2026-12-30</span>　<b>综合版 v3 · 纯实时 AA</b></small>
     <h1>GPT · Gemini · Claude 的速度、成本与智能如何取舍？</h1>
   </div>
   <div class="export">
@@ -169,11 +171,10 @@ body:has(#viewer.expanded){overflow:hidden}
       <div id="chartPanel">
         <div id="familyBar" role="group" aria-label="按模型家族筛选">
           <span class="label">显示系列：</span>
-          <button data-fam="all" class="active">全部系列</button>
-          <button data-fam="gpt">仅 GPT</button>
-          <button data-fam="gemini">仅 Gemini</button>
-          <button data-fam="claude">仅 Claude</button>
-          <button data-fam="agy">Gemini + Claude</button>
+          <button data-fam="gpt" aria-pressed="true" title="点击切换是否显示 GPT 系列（可多选或单选，至少保留 1 个）">GPT</button>
+          <button data-fam="gemini" aria-pressed="true" title="点击切换是否显示 Gemini 系列（可多选或单选，至少保留 1 个）">Gemini</button>
+          <button data-fam="claude" aria-pressed="true" title="点击切换是否显示 Claude 系列（可多选或单选，至少保留 1 个）">Claude</button>
+          <button id="famAll" disabled title="一键全选 GPT / Gemini / Claude">全选</button>
           <span class="sep"></span>
           <button id="agyOnly" class="opt" aria-pressed="false" title="隐藏 Gemini/Claude 上 Antigravity 未暴露的 AA-only 档位与型号（†）">仅 agy 档位：关</button>
         </div>
@@ -277,7 +278,8 @@ const $ = id => document.getElementById(id);
 const c = $('plot'), tip = $('tip');
 const tiers = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'persistent'];
 const symbols = { minimal: '▼', low: '●', medium: '■', high: '▲', xhigh: '✚', max: '◆', persistent: '★' };
-const FAM_LABEL = { all: 'GPT · Gemini · Claude', gpt: 'GPT', gemini: 'Gemini', claude: 'Claude', agy: 'Gemini · Claude' };
+const FAM_ORDER = ['gpt', 'gemini', 'claude'];
+const FAM_NAME = { gpt: 'GPT', gemini: 'Gemini', claude: 'Claude' };
 
 // 按家族分色系：GPT 绿/青/蓝/棕/深灰黑；Gemini 紫/靛/品红；Claude 红/橙
 const palette = {
@@ -337,7 +339,10 @@ const F = { log: [], linear: [] };
 const persistent = D.find(r => r.tier === 'persistent') || null;
 const models = Object.keys(palette).filter(m => D.some(r => r.model === m));
 
-let familyFilter = 'all';   // 'all' | 'gpt' | 'gemini' | 'claude' | 'agy'
+const selectedFamilies = new Set(FAM_ORDER);   // 默认全选，可多选/单选，至少保留 1 个
+const activeFamList = () => FAM_ORDER.filter(f => selectedFamilies.has(f));
+const famTitleText = () => activeFamList().map(f => FAM_NAME[f]).join(' · ');
+const famSlug = () => activeFamList().join('-');
 let agyOnly = false;        // true => for gemini/claude, keep only agy_exposed === true
 let includeP = false;
 const hiddenModels = new Set();
@@ -368,9 +373,7 @@ const projected = r => Boolean(persistent && r === persistent && mode === 'space
 const showProjection = () => Boolean(persistent && includeP && !hiddenModels.has(persistent.model) && !$('only').checked && mode === 'space' && plane !== 'speed' && !hasSpeed(persistent));
 
 function famMatch(r) {
-  if (familyFilter === 'all') return true;
-  if (familyFilter === 'agy') return r.family === 'gemini' || r.family === 'claude';
-  return r.family === familyFilter;
+  return selectedFamilies.has(r.family);
 }
 function cohort() {
   return D.filter(r => {
@@ -507,15 +510,38 @@ for (const m of models) {
   $('legend').append(btn);
 }
 
-// 家族筛选按钮
+// 三个系列组合多选/单选控件（默认全选，至少保留 1 个系列）
+function syncFamilyButtons() {
+  for (const b of document.querySelectorAll('[data-fam]')) {
+    const on = selectedFamilies.has(b.dataset.fam);
+    b.setAttribute('aria-pressed', String(on));
+    b.title = (on && selectedFamilies.size === 1)
+      ? '当前仅剩该系列，需先勾选其他系列后才可取消'
+      : `点击${on ? '取消' : '选中'} ${FAM_NAME[b.dataset.fam]} 系列（可多选或单选）`;
+  }
+  $('famAll').disabled = selectedFamilies.size === FAM_ORDER.length;
+}
 for (const btn of document.querySelectorAll('[data-fam]')) {
   btn.onclick = () => {
-    familyFilter = btn.dataset.fam;
-    for (const b of document.querySelectorAll('[data-fam]')) b.classList.toggle('active', b === btn);
+    const fam = btn.dataset.fam;
+    if (selectedFamilies.has(fam)) {
+      if (selectedFamilies.size === 1) return;
+      selectedFamilies.delete(fam);
+    } else {
+      selectedFamilies.add(fam);
+    }
+    syncFamilyButtons();
     focusModel = null; sel = null; windows2.clear(); mag = 1; left2 = low2 = 0; $('fit').textContent = '100%';
     recompute(); update();
   };
 }
+$('famAll').onclick = () => {
+  for (const f of FAM_ORDER) selectedFamilies.add(f);
+  syncFamilyButtons();
+  focusModel = null; sel = null; windows2.clear(); mag = 1; left2 = low2 = 0; $('fit').textContent = '100%';
+  recompute(); update();
+};
+syncFamilyButtons();
 $('agyOnly').onclick = () => {
   agyOnly = !agyOnly;
   $('agyOnly').setAttribute('aria-pressed', String(agyOnly));
@@ -587,7 +613,7 @@ $('fade').onclick = () => {
 function readout(r) {
   $('readout').textContent = r
     ? `${projected(r) ? '速度未知' : front(r) ? '实心前沿' : '空心被支配'}　${markedName(r)}　${info(r)}`
-    : '上方可一键切换「全部 / 仅 GPT / 仅 Gemini / 仅 Claude」；点击图例聚焦单模型，悬停高亮连线，点击锁定。';
+    : '上方可多选或单选 GPT / Gemini / Claude 系列（默认全选）；点击图例聚焦单模型，悬停高亮连线，点击锁定。';
 }
 
 function marker(ctx, tier, color, solid) {
@@ -889,7 +915,7 @@ function renderPlot(exporting, fit, zoom, panX, panY, mag, left2, low2, expand) 
 
   const activeBtn = document.querySelector('#views .active');
   const title = mode !== 'space' ? (mode === 'cost' ? '智能 × 成本' : '智能 × 速度') : plane ? (plane === 'speed' ? '三目标 · 右视 · 速度' : '三目标 · 正视 · 成本') : (activeBtn ? activeBtn.textContent : '三维');
-  const famTitle = FAM_LABEL[familyFilter] || '综合';
+  const famTitle = famTitleText() || '综合';
   if (!exporting) {
     const shortHeader = space && $('mesh').checked && w < 560;
     const scopeParts = [
@@ -900,7 +926,7 @@ function renderPlot(exporting, fit, zoom, panX, panY, mag, left2, low2, expand) 
       agyOnly ? '仅 agy 档位' : '',
       space && $('mesh').checked ? '插值仅示意' : '',
     ].filter(Boolean);
-    text(shortHeader ? `${famTitle} · 三目标 v2` : `${famTitle}  /  ${title}${plane && $('curve').checked ? ' / 二维前沿线' : ''}   ·   AA ${ASOF}   v2`, 6, 19, '#172e39', 'left', 'bold 14px sans-serif');
+    text(shortHeader ? `${famTitle} · 三目标 v3` : `${famTitle}  /  ${title}${plane && $('curve').checked ? ' / 二维前沿线' : ''}   ·   AA ${ASOF}   v3`, 6, 19, '#172e39', 'left', 'bold 14px sans-serif');
     text(scopeParts.join('   ·   '), 6, 41, '#006960', 'left');
   }
 
@@ -948,7 +974,7 @@ function renderPlot(exporting, fit, zoom, panX, panY, mag, left2, low2, expand) 
       });
       facesHere.push(...facets.map(f => f.p));
       const density = exporting ? d : drag ? Math.min(1, d) : Math.min(2, Math.max(1.5, d));
-      const key = [familyFilter, agyOnly, includeP, [...hiddenModels].join(','), w, h, density, scale3, ox, oy, ...right, ...up, ...depth, cap, log].join('|');
+      const key = [famSlug(), agyOnly, includeP, [...hiddenModels].join(','), w, h, density, scale3, ox, oy, ...right, ...up, ...depth, cap, log].join('|');
       if (facets.length) shadeMesh(g, facets, w, h, density, key);
     }
   } else {
@@ -1222,8 +1248,8 @@ function update(keepRows = false) {
     : '已排除 6.3 Astra · Persistent。';
   const rg = getRanges(a);
   $('rangeNote').textContent = mode === 'speed'
-    ? `当前筛选：${FAM_LABEL[familyFilter]} · ${a.length} 个可比档位 · 速度 ${rg.spdMin}–${rg.spdMax} tok/s`
-    : `当前筛选：${FAM_LABEL[familyFilter]} · ${a.length} 个可比档位 · 最高成本 $${fmt(maximum())}/任务 · 轴上限 $${ceiling()}　${pNote}`;
+    ? `当前筛选：${famTitleText()} · ${a.length} 个可比档位 · 速度 ${rg.spdMin}–${rg.spdMax} tok/s`
+    : `当前筛选：${famTitleText()} · ${a.length} 个可比档位 · 最高成本 $${fmt(maximum())}/任务 · 轴上限 $${ceiling()}　${pNote}`;
 
   if (showProjection() && persistent) s.push(persistent);
   if (!s.includes(sel)) sel = null;
@@ -1325,7 +1351,7 @@ proof.onchange = previewPNG;
 $('cancelProof').onclick = () => proof.close();
 $('confirm').onclick = () => {
   const a = document.createElement('a');
-  a.download = `Pareto-${familyFilter}-${mode}${plane ? '-' + plane : ''}-${$('framing').value}-v2-live.png`;
+  a.download = `Pareto-${famSlug()}-${mode}${plane ? '-' + plane : ''}-${$('framing').value}-v3.png`;
   a.href = preview.src; a.click(); proof.close();
 };
 proof.onclose = () => preview.removeAttribute('src');
