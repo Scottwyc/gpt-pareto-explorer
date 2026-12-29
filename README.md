@@ -1,6 +1,6 @@
-# LLM Pareto Explorer（GPT · Gemini · Claude）
+# Model Pareto Explorer（GPT · Gemini · Claude）
 
-[在线查看 / Live demo](https://scottwyc.github.io/gpt-pareto-explorer/)
+[在线查看 / Live demo](https://scottwyc.github.io/model-pareto-explorer/)
 
 直接打开 `index.html`（与 `data.js` 同目录）即可离线使用，无需安装依赖。拖动旋转，滚轮缩放，点击模型图例突出各档位。正视、右视保留三目标前沿；二维页签只比较对应的两项指标。
 
