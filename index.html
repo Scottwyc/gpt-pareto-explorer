@@ -353,7 +353,7 @@ let labelsOn = false, focusModel = null, fadeDominated = true;
 let plane = null, orientation = null, orbitMode = 'turn', grabSign = null;
 let hoverModel = null, panMode = false, panX = 0, panY = 0;
 let mag = 1, left2 = 0, low2 = 0;
-const onlyByMode = { space: false, cost: true, speed: true };
+const onlyByMode = { space: false, cost: false, speed: false };
 const windows2 = new Map();
 
 const fmt = (x, n = 2) => (x == null || !Number.isFinite(x)) ? '—' : x.toFixed(n);
